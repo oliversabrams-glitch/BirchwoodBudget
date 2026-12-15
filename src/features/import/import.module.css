@@ -1,0 +1,26 @@
+.steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.step { padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--tint-neutral); color: var(--neutral-fg); }
+.stepOn { background: var(--green-bg); color: var(--green-fg); }
+.stepCurrent { background: var(--primary); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.drop { border: 1px dashed var(--rule-strong); border-radius: 10px; padding: 18px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.dropOver { background: var(--green-soft-bg); border-color: var(--primary); }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; }
+.label { font-weight: 600; font-size: 14px; }
+.input { min-height: var(--tap); width: 100%; padding: 0 12px; border-radius: var(--radius-control); border: 1px solid var(--rule-strong); font: inherit; background: #fff; color: var(--text-body); }
+.line { margin: 2px 0 0; display: flex; justify-content: space-between; gap: 8px; }
+.total { font-weight: 600; }
+.tie { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--green-soft-bg); color: var(--green-fg); font-weight: 600; font-size: 13px; }
+.gap { margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--red-bg); color: var(--red-fg); font-weight: 600; font-size: 13px; }
+.warn { margin: 0; padding: 8px 10px; border-radius: 8px; background: var(--amber-bg); color: var(--amber-fg); font-size: 13px; }
+.error { color: var(--red-fg); font-weight: 600; font-size: 13px; }
+.item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid var(--rule); border-radius: 10px; }
+.itemText { flex: 1 1 220px; min-width: 0; overflow-wrap: anywhere; }
+.itemText p { margin: 0; }
+.itemActions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.radio { display: flex; flex-wrap: wrap; gap: 14px; }
+.radio label { display: flex; gap: 6px; align-items: center; min-height: var(--tap); }
+.check { display: flex; gap: 8px; align-items: center; min-height: var(--tap); }

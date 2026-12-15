@@ -14,7 +14,8 @@
     "demo": "cross-env DEMO_MODE=1 next dev",
     "migrate:sheet-tab": "tsx scripts/migrate/sheet-tab.ts",
     "migrate:loans": "tsx scripts/migrate/loans.ts",
-    "migrate:statements": "tsx scripts/migrate/statements.ts"
+    "migrate:statements": "tsx scripts/migrate/statements.ts",
+    "verify:investec": "tsx scripts/verify-investec.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
@@ -24,7 +25,8 @@
     "postgres": "^4.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "server-only": "^0.0.1"
+    "server-only": "^0.0.1",
+    "unpdf": "^3.1.0"
   },
   "devDependencies": {
     "@electric-sql/pglite-socket": "^0.3.4",
@@ -34,6 +36,7 @@
     "cross-env": "^10.1.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
+    "pdf-lib": "^1.17.1",
     "tsx": "^4.23.16",
     "typescript": "6.0.3",
     "vitest": "^5.1.2"
