@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Birchwood Budget</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+body{margin:0}
+a{color:#1D6B4B}a:hover{color:#124A33}
+button{font:inherit;cursor:pointer}
+.b{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid #1D6B4B;background:#1D6B4B;color:#fff;font-weight:600;font-size:14px}
+.g{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid #CFD8D1;background:#fff;color:#10261D;font-weight:600;font-size:14px}
+.c{background:#fff;border:1px solid transparent;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(16,38,29,.06),0 10px 28px rgba(16,38,29,.06)}
+.h{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;margin:0;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.m{color:#55615A;font-size:13px}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:14px}
+.t th,.t td{padding:10px 8px;border-bottom:1px solid #E6EBE7;text-align:left}
+.t thead th{font-size:12px;font-weight:600;color:#55615A}
+.t tfoot th,.t tfoot td{border-bottom:0;font-weight:600}
+.t tbody th{font-weight:500}
+.bar{height:8px;border-radius:4px;background:#E6EBE7;overflow:hidden}
+.col{flex:1 1 0;min-width:0;height:200px;padding:0;border:0;background:transparent;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}
+.lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #EFF2ED; color: #10261D; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.45">
+
+
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; padding: 20px; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px">
+<span style="padding: 6px 12px; border-radius: 999px; background: #FCEBD5; color: #8A4307; font-size: 12px; font-weight: 600">Sample data, not your figures</span>
+<span style="padding: 6px 12px; border-radius: 999px; background: #DDEBE3; color: #124A33; font-size: 12px; font-weight: 600">Statements imported to 23 Nov</span>
+<button class="b" onClick="{{ toggleAgent }}">{{ agentLabel }}</button>
+</div>
+
+<nav aria-label="Sections" style="flex: 1 1 200px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px; padding: 16px 12px; border-radius: 20px; background: #10261D">
+<div style="flex: 1 1 100%; display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px">
+<svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="9" fill="#2E8B62"></rect><path d="M14 22V9M14 13l-4-4M14 16l4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"></path></svg>
+<p class="h" style="font-size: 18px; color: #F3F7F4">Birchwood</p>
+</div>
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="9">
+<button onClick="{{ n.go }}" style="flex: 1 1 150px; min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 10px; text-align: left; border-radius: 12px; border: 0; background: {{ n.bg }}; color: {{ n.fg }}; font-weight: 600; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ n.icon }}"></path></svg>{{ n.label }}</button>
+</sc-for>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="border-radius: 22px; background: #10261D; color: #F3F7F4; padding: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="96% of the budget spent"><circle cx="66" cy="66" r="52" fill="none" stroke="#24493A" stroke-width="14"></circle><circle cx="66" cy="66" r="52" fill="none" stroke="#5FD39B" stroke-width="14" stroke-linecap="round" stroke-dasharray="313 327" transform="rotate(-90 66 66)"></circle><text x="66" y="63" text-anchor="middle" fill="#F3F7F4" font-size="26" font-weight="600" font-family="Space Grotesk, Inter, sans-serif">96%</text><text x="66" y="82" text-anchor="middle" fill="#B5CBBF" font-size="12" font-family="Inter, sans-serif">of budget</text></svg>
+<div style="flex: 1 1 260px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 600; color: #9FC4B1">November cycle · 24 Oct to 23 Nov · closed</p>
+<h1 class="h" style="font-size: 38px; margin-top: 6px; color: #FFFFFF">£254 under budget</h1>
+<p style="margin: 6px 0 0; color: #C9D9D0">£5,946 spent of £6,200. Both statements reconciled to the penny.</p>
+</div>
+<div style="flex: 1 1 300px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0">
+<div style="padding: 0 16px; border-left: 1px solid #2B5241"><p style="margin: 0; font-size: 12px; color: #9FC4B1">Safe to spend, Dec</p><p class="h" style="font-size: 24px; margin-top: 4px; color: #5FD39B">£2,340</p></div>
+<div style="padding: 0 16px; border-left: 1px solid #2B5241"><p style="margin: 0; font-size: 12px; color: #9FC4B1">Into pots</p><p class="h" style="font-size: 24px; margin-top: 4px; color: #FFFFFF">£550</p></div>
+<div style="padding: 0 16px; border-left: 1px solid #2B5241"><p style="margin: 0; font-size: 12px; color: #9FC4B1">Loans left</p><p class="h" style="font-size: 24px; margin-top: 4px; color: #FFFFFF">£7,350</p></div>
+</div>
+</div>
+<sc-if value="{{ warnOpen }}" hint-placeholder-val="{{ true }}">
+<div class="c" style="border-color: #C2552D; background: #FFF6EF; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0"><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: #FBE6E4; color: #8C1F1F">One-off next cycle</span>
+<h2 class="h" style="font-size: 19px; margin-top: 8px">Car service and MOT, £450, due 14 January</h2>
+<p style="margin: 6px 0 0">No pot covers it. January's flexible budget drops from £2,100 to £1,650 unless you move money. That is £450 to find across groceries, eating out, transport, kids and shopping.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="b" onClick="{{ planWarn }}">Plan January around it</button><button class="g" onClick="{{ goPots }}">See one-offs</button></div>
+</div>
+</sc-if>
+<sc-if value="{{ warnDone }}" hint-placeholder-val="{{ false }}">
+<div class="c" style="border-color: #1D6B4B"><p style="margin: 0; font-weight: 600; color: #124A33">January is planned around the £450 car service: flexible set to £1,650 for that cycle only.</p></div>
+</sc-if>
+<div class="c" style="display: flex; flex-direction: column; gap: 14px">
+<h2 class="h" style="font-size: 17px">Where the cycle went</h2>
+<div><div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 500">Fixed</span><span>£3,536 of £3,550</span></div><div class="bar" style="margin-top: 6px"><div style="width: 99%; height: 8px; background: #1D6B4B"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 500">Non-monthly (pots)</span><span>£550 of £550</span></div><div class="bar" style="margin-top: 6px"><div style="width: 100%; height: 8px; background: #1D6B4B"></div></div></div>
+<div><div style="display: flex; justify-content: space-between; gap: 8px"><span style="font-weight: 500">Flexible</span><span>£1,860 of £2,100</span></div><div class="bar" style="margin-top: 6px"><div style="width: 89%; height: 8px; background: #2F5D8A"></div></div></div>
+<p class="m" style="margin: 0">You manage the flexible bucket. Fixed and pots are planned once for the year.</p>
+</div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><h2 class="h" style="font-size: 17px">Last 12 cycles</h2><button class="g" onClick="{{ goSpend }}">Open spending history</button></div>
+<div style="display: flex; align-items: flex-end; gap: 6px; height: 120px">
+<sc-for list="{{ homeCols }}" as="c" hint-placeholder-count="12">
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; height: 120px"><div style="border-radius: 4px 4px 0 0; height: {{ c.h }}px; background: {{ c.bg }}"></div><span class="m" style="text-align: center; font-size: 12px; height: 18px">{{ c.label }}</span></div>
+</sc-for>
+</div>
+<p class="m" style="margin: 0">{{ homeTrend }}</p>
+</div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><h2 class="h" style="font-size: 17px">Where savings could be made</h2><button class="g" onClick="{{ goInsights }}">See all pointers</button></div>
+<sc-for list="{{ topTips }}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #F4F6F3"><span style="font-weight: 500; flex: 1 1 240px">{{ t.title }}</span><span style="font-weight: 600; color: #1D6B4B">{{ t.save }}</span></div>
+</sc-for>
+</div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 17px">Coming up in December</h2>
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span>Mortgage</span><span class="m">1 Dec · £2,400</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span>Amex payment (transfer, not spend)</span><span class="m">8 Dec · £1,497.25</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap"><span>Loan repayments</span><span class="m">15 Dec · £480</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isImport }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">Import statements</h1><p class="m" style="margin: 4px 0 0">Nothing posts to the ledger until it ties to the statement and you approve it.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+<span style="padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ s.bg }}; color: {{ s.fg }}">{{ s.label }}</span>
+</sc-for>
+</div>
+
+<sc-if value="{{ step0 }}" hint-placeholder-val="{{ false }}">
+<div class="c" style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 17px">Files for this cycle</h2>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px dashed #C9D2CB; border-radius: 10px"><span style="font-weight: 500">Investec statement, 24 Oct to 23 Nov</span><span class="m">PDF · attached</span></div>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 12px; border: 1px dashed #C9D2CB; border-radius: 10px"><span style="font-weight: 500">Amex statement, closing 20 Nov</span><span class="m">CSV · attached</span></div>
+<p class="m" style="margin: 0">On the real site you drop the files here, or hand them to Birch in chat.</p>
+<div><button class="b" onClick="{{ nextStep }}">Read statements</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px">
+<div class="c"><h2 class="h" style="font-size: 17px">Investec · 84 transactions</h2>
+<p style="margin: 10px 0 0">Opening £3,412.18</p><p style="margin: 2px 0 0">Money in £6,800.00</p><p style="margin: 2px 0 0">Money out £7,105.43</p><p style="margin: 2px 0 0; font-weight: 600">Closing £3,106.75</p>
+<p style="margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: #E4F1EA; color: #124A33; font-weight: 600; font-size: 13px">Ties to the statement. 31 card lines included.</p></div>
+<div class="c"><h2 class="h" style="font-size: 17px">Amex · 46 transactions</h2>
+<p style="margin: 10px 0 0">Previous balance £1,284.60</p><p style="margin: 2px 0 0">New charges £1,497.25</p><p style="margin: 2px 0 0">Payments received £1,284.60</p><p style="margin: 2px 0 0; font-weight: 600">Closing £1,497.25</p>
+<p style="margin: 10px 0 0; padding: 8px 10px; border-radius: 8px; background: #E4F1EA; color: #124A33; font-weight: 600; font-size: 13px">Ties to the statement.</p></div>
+</div>
+<div class="c"><h2 class="h" style="font-size: 17px">Transfer matched</h2><p style="margin: 8px 0 0">The £1,284.60 Amex payment leaving Investec matches the payment received on Amex. It is recorded as a transfer, so the card spend is counted once.</p></div>
+<div><button class="b" onClick="{{ nextStep }}">Continue to review</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+<div class="c" style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 17px">Review queue</h2>
+<p class="m" style="margin: 0">127 of 130 transactions matched an existing rule. These 3 need you.</p>
+<sc-for list="{{ queue }}" as="q" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #E6EBE7; border-radius: 10px">
+<div style="flex: 1 1 220px"><p style="margin: 0; font-weight: 500">{{ q.merchant }}</p><p class="m" style="margin: 2px 0 0">{{ q.detail }}</p></div>
+<span style="padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ q.bg }}; color: {{ q.fg }}">{{ q.status }}</span>
+<sc-if value="{{ q.open }}" hint-placeholder-val="{{ true }}"><button class="g" onClick="{{ q.accept }}">Accept and save rule</button></sc-if>
+</div>
+</sc-for>
+<div><button class="b" onClick="{{ nextStep }}">Approve import</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ step3 }}" hint-placeholder-val="{{ false }}">
+<div class="c" style="display: flex; flex-direction: column; gap: 10px; border-color: #1D6B4B">
+<h2 class="h" style="font-size: 20px; color: #1D6B4B">130 transactions posted</h2>
+<p style="margin: 0">November cycle is closed. Both statement files are stored privately as the audit trail, and Birch has written the monthly close.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button class="b" onClick="{{ goHome }}">See the close</button><button class="g" onClick="{{ resetImport }}">Import another</button></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSpend }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">Spending history</h1><p class="m" style="margin: 4px 0 0">Every transaction, categorised and sub-categorised. Pick a category to chart it; pick a column to open that cycle.</p></div>
+<div class="c" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{ catChips }}" as="f" hint-placeholder-count="6"><button onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9D2CB; font-weight: 600; font-size: 13px; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button></sc-for>
+</div>
+<p class="h" style="font-size: 20px">{{ spendTitle }}</p>
+<div style="overflow-x: auto"><div style="position: relative; min-width: 520px; display: flex; gap: 6px; height: 200px">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: {{ lineY }}px; border-top: 2px dashed #A12626"></div>
+<sc-for list="{{ cols }}" as="c" hint-placeholder-count="12">
+<button class="col" aria-label="{{ c.aria }}" onClick="{{ c.pick }}">
+<span style="display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; outline: 2px solid {{ c.ring }}; outline-offset: 1px">
+<sc-for list="{{ c.segs }}" as="g" hint-placeholder-count="1"><span style="display: block; height: {{ g.h }}px; background: {{ g.bg }}"></span></sc-for>
+</span>
+<span style="height: 20px; font-size: 12px; font-weight: 600; color: {{ c.fg }}">{{ c.label }}</span>
+</button>
+</sc-for>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px">
+<sc-for list="{{ legend }}" as="l" hint-placeholder-count="3"><span><span class="lg" style="background: {{ l.bg }}"></span>{{ l.label }}</span></sc-for>
+<span><span class="lg" style="background: #A12626; height: 2px; vertical-align: middle"></span>{{ lineLabel }}</span>
+</div>
+</div>
+
+<div class="c" style="display: flex; flex-direction: column; gap: 12px">
+<h2 class="h" style="font-size: 17px">{{ detailTitle }}</h2>
+<sc-for list="{{ detail }}" as="d" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<span style="flex: 0 0 130px; font-weight: 600">{{ d.name }}</span>
+<span class="bar" style="flex: 1 1 140px; height: 12px"><span style="display: block; height: 12px; width: {{ d.w }}; background: {{ d.bar }}"></span></span>
+<span style="flex: 0 0 64px; text-align: right; font-weight: 600">{{ d.amt }}</span>
+<span style="flex: 0 0 140px; text-align: right; font-size: 13px; font-weight: 600; color: {{ d.fg }}">{{ d.note }}</span>
+<sc-if value="{{ d.hasSubs }}" hint-placeholder-val="{{ true }}"><button class="g" style="flex: 0 0 104px; padding: 0 8px; font-size: 13px" onClick="{{ d.toggle }}">{{ d.toggleLabel }}</button></sc-if>
+<sc-if value="{{ d.noSubs }}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 104px"></span></sc-if>
+</div>
+<sc-if value="{{ d.open }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px 16px; padding: 10px 12px; border-left: 3px solid #B9CFE2; background: #F5F8FB; border-radius: 0 10px 10px 0">
+<sc-for list="{{ d.subs }}" as="u" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px">
+<span style="flex: 0 0 150px">{{ u.name }}</span>
+<span class="bar" style="flex: 1 1 120px"><span style="display: block; height: 8px; width: {{ u.w }}; background: {{ u.bg }}"></span></span>
+<span style="flex: 0 0 64px; text-align: right; font-weight: 600">{{ u.amt }}</span>
+<span class="m" style="flex: 0 0 48px; text-align: right">{{ u.share }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<p class="m" style="margin: 0">Compared with each category's own 12-cycle average. Larger categories open into sub-categories.</p>
+</div>
+
+<div class="c"><h2 class="h" style="font-size: 17px">Every cycle, every category</h2>
+<p class="m" style="margin: 4px 0 10px">Warm cells ran above that category's average, cool cells below.</p>
+<div style="overflow-x: auto"><table class="t" style="min-width: 940px; font-size: 13px">
+<thead><tr><th scope="col" style="width: 16%">Category</th><th scope="col" style="width: 6%; text-align: right">Dec</th><th scope="col" style="width: 6%; text-align: right">Jan</th><th scope="col" style="width: 6%; text-align: right">Feb</th><th scope="col" style="width: 6%; text-align: right">Mar</th><th scope="col" style="width: 6%; text-align: right">Apr</th><th scope="col" style="width: 6%; text-align: right">May</th><th scope="col" style="width: 6%; text-align: right">Jun</th><th scope="col" style="width: 6%; text-align: right">Jul</th><th scope="col" style="width: 6%; text-align: right">Aug</th><th scope="col" style="width: 6%; text-align: right">Sep</th><th scope="col" style="width: 6%; text-align: right">Oct</th><th scope="col" style="width: 6%; text-align: right">Nov</th><th scope="col" style="width: 12%; text-align: right">12 cycles</th></tr></thead>
+<tbody>
+<sc-for list="{{ grid }}" as="r" hint-placeholder-count="11">
+<tr><th scope="row">{{ r.name }}</th><sc-for list="{{ r.cells }}" as="x" hint-placeholder-count="12"><td style="text-align: right; background: {{ x.bg }}">{{ x.t }}</td></sc-for><td style="text-align: right; font-weight: 600">{{ r.total }}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row">All spending</th><sc-for list="{{ gridTotals }}" as="x" hint-placeholder-count="12"><td style="text-align: right">{{ x.t }}</td></sc-for><td style="text-align: right">{{ gridGrand }}</td></tr></tfoot>
+</table></div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInsights }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">Insights</h1><p class="m" style="margin: 4px 0 0">Pointers Birch has found in 12 cycles of history. Each one shows the evidence behind it.</p></div>
+<div class="c" style="border-color: #1D6B4B"><p class="m" style="margin: 0">Savings pointed to so far</p><p class="h" style="font-size: 30px; color: #1D6B4B; margin-top: 4px">{{ tipTotal }}</p><p class="m" style="margin: 2px 0 0">What the last 12 cycles would have cost less if each pointer below had been acted on.</p></div>
+<sc-for list="{{ tips }}" as="t" hint-placeholder-count="5">
+<div class="c" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+<div style="flex: 1 1 300px; min-width: 0"><span style="display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{ t.bg }}; color: {{ t.fg }}">{{ t.kind }}</span>
+<h2 class="h" style="font-size: 17px; margin-top: 8px">{{ t.title }}</h2><p style="margin: 6px 0 0">{{ t.body }}</p></div>
+<div style="flex: 0 1 170px"><p class="h" style="font-size: 22px; color: #1D6B4B">{{ t.save }}</p><button class="g" style="margin-top: 8px" onClick="{{ t.go }}">{{ t.cta }}</button></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isBudget }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px">
+<div><h1 class="h" style="font-size: 28px">Budget</h1><p class="m" style="margin: 4px 0 0">Cycles run 24th to 23rd. Underspend on flexible rolls forward.</p></div>
+<div style="display: flex; gap: 6px">
+<button onClick="{{ showCycle }}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #C9D2CB; font-weight: 600; font-size: 14px; background: {{ cycleBg }}; color: {{ cycleFg }}">November cycle</button>
+<button onClick="{{ showYear }}" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #C9D2CB; font-weight: 600; font-size: 14px; background: {{ yearBg }}; color: {{ yearFg }}">Year plan</button>
+</div>
+</div>
+
+<sc-if value="{{ isCycle }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div class="c"><h2 class="h" style="font-size: 17px">Fixed</h2>
+<div style="overflow-x: auto"><table class="t" style="min-width: 420px">
+<thead><tr><th scope="col" style="width: 40%">Category</th><th scope="col" style="width: 20%; text-align: right">Budget</th><th scope="col" style="width: 20%; text-align: right">Actual</th><th scope="col" style="width: 20%; text-align: right">Left</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mortgage</th><td style="text-align: right">£2,400</td><td style="text-align: right">£2,400</td><td style="text-align: right">£0</td></tr>
+<tr><th scope="row">Council tax</th><td style="text-align: right">£240</td><td style="text-align: right">£240</td><td style="text-align: right">£0</td></tr>
+<tr><th scope="row">Energy and water</th><td style="text-align: right">£310</td><td style="text-align: right">£296</td><td style="text-align: right">£14</td></tr>
+<tr><th scope="row">Insurance</th><td style="text-align: right">£120</td><td style="text-align: right">£120</td><td style="text-align: right">£0</td></tr>
+<tr><th scope="row">Loan repayments</th><td style="text-align: right">£480</td><td style="text-align: right">£480</td><td style="text-align: right">£0</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Fixed total</th><td style="text-align: right">£3,550</td><td style="text-align: right">£3,536</td><td style="text-align: right">£14</td></tr></tfoot>
+</table></div></div>
+<div class="c"><h2 class="h" style="font-size: 17px">Non-monthly</h2>
+<div style="overflow-x: auto"><table class="t" style="min-width: 420px">
+<thead><tr><th scope="col" style="width: 40%">Category</th><th scope="col" style="width: 20%; text-align: right">Budget</th><th scope="col" style="width: 20%; text-align: right">Actual</th><th scope="col" style="width: 20%; text-align: right">Left</th></tr></thead>
+<tbody>
+<tr><th scope="row">One-off pots</th><td style="text-align: right">£550</td><td style="text-align: right">£550</td><td style="text-align: right">£0</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Non-monthly total</th><td style="text-align: right">£550</td><td style="text-align: right">£550</td><td style="text-align: right">£0</td></tr></tfoot>
+</table></div></div>
+<div class="c"><h2 class="h" style="font-size: 17px">Flexible</h2>
+<div style="overflow-x: auto"><table class="t" style="min-width: 420px">
+<thead><tr><th scope="col" style="width: 40%">Category</th><th scope="col" style="width: 20%; text-align: right">Budget</th><th scope="col" style="width: 20%; text-align: right">Actual</th><th scope="col" style="width: 20%; text-align: right">Left</th></tr></thead>
+<tbody>
+<tr><th scope="row">Groceries</th><td style="text-align: right">£900</td><td style="text-align: right">£742</td><td style="text-align: right">£158</td></tr>
+<tr><th scope="row">Eating out</th><td style="text-align: right">£300</td><td style="text-align: right">£268</td><td style="text-align: right">£32</td></tr>
+<tr><th scope="row">Transport and fuel</th><td style="text-align: right">£280</td><td style="text-align: right">£191</td><td style="text-align: right">£89</td></tr>
+<tr><th scope="row">Kids</th><td style="text-align: right">£350</td><td style="text-align: right">£310</td><td style="text-align: right">£40</td></tr>
+<tr><th scope="row">Shopping</th><td style="text-align: right">£270</td><td style="text-align: right">£349</td><td style="text-align: right; color: #A12626; font-weight: 600">£79 over</td></tr>
+</tbody>
+<tfoot><tr><th scope="row">Flexible total</th><td style="text-align: right">£2,100</td><td style="text-align: right">£1,860</td><td style="text-align: right">£240</td></tr></tfoot>
+</table></div>
+<p class="m" style="margin: 10px 0 0">All buckets: £5,946 spent of £6,200. The £240 flexible underspend rolls into December.</p></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isYear }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px">
+<div class="c"><p class="m" style="margin: 0">Year plan</p><p class="h" style="font-size: 24px; margin-top: 4px">{{ planYear }}</p><p class="m" style="margin: 2px 0 0">12 cycles at £6,200</p></div>
+<div class="c"><p class="m" style="margin: 0">Last 12 cycles, actual</p><p class="h" style="font-size: 24px; margin-top: 4px">{{ gridGrand }}</p><p class="m" style="margin: 2px 0 0">{{ planGap }}</p></div>
+<div class="c"><p class="m" style="margin: 0">One-offs landing in the year</p><p class="h" style="font-size: 24px; margin-top: 4px">£4,670</p><p class="m" style="margin: 2px 0 0">4 payments, 3 covered by pots</p></div>
+</div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 17px">Next 12 cycles: what leaves the account</h2>
+<div style="overflow-x: auto"><div style="min-width: 520px; display: flex; align-items: flex-end; gap: 6px; height: 200px">
+<sc-for list="{{ planCols }}" as="c" hint-placeholder-count="12">
+<div style="flex: 1 1 0; min-width: 0; height: 200px; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch">
+<span style="font-size: 12px; font-weight: 600; text-align: center; color: {{ c.xfg }}; height: 18px">{{ c.tag }}</span>
+<span style="display: block; height: {{ c.extra }}px; background: {{ c.xbg }}; border-radius: 4px 4px 0 0"></span>
+<span style="display: block; height: {{ c.base }}px; background: #1D6B4B"></span>
+<span class="m" style="height: 20px; font-size: 12px; text-align: center">{{ c.label }}</span>
+</div>
+</sc-for>
+</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px"><span><span class="lg" style="background: #1D6B4B"></span>Planned budget, £6,200 a cycle</span><span><span class="lg" style="background: #D98A2B"></span>One-off paid from its pot</span><span><span class="lg" style="background: #A12626"></span>One-off with no pot</span></div>
+<p style="margin: 0">Boiler service £260 in March, holiday £3,000 in July and car insurance £960 in August. Because £550 goes into pots every cycle, none of them dents the month they land in. The £450 car service in January has no pot, so that is the cycle to be careful in.</p>
+</div>
+<div class="c"><h2 class="h" style="font-size: 17px">Plan by category</h2>
+<p class="m" style="margin: 4px 0 10px">The year plan against what the last 12 cycles really cost. Red means the plan is tighter than recent history.</p>
+<div style="overflow-x: auto"><table class="t" style="min-width: 640px">
+<thead><tr><th scope="col" style="width: 24%">Category</th><th scope="col" style="width: 16%">Bucket</th><th scope="col" style="width: 14%; text-align: right">Per cycle</th><th scope="col" style="width: 15%; text-align: right">Year plan</th><th scope="col" style="width: 16%; text-align: right">Last 12 actual</th><th scope="col" style="width: 15%; text-align: right">Difference</th></tr></thead>
+<tbody>
+<sc-for list="{{ planRows }}" as="r" hint-placeholder-count="11">
+<tr><th scope="row">{{ r.name }}</th><td>{{ r.bucket }}</td><td style="text-align: right">{{ r.per }}</td><td style="text-align: right">{{ r.year }}</td><td style="text-align: right">{{ r.actual }}</td><td style="text-align: right; font-weight: 600; color: {{ r.fg }}">{{ r.diff }}</td></tr>
+</sc-for>
+</tbody>
+<tfoot><tr><th scope="row">Total</th><td><br></td><td style="text-align: right">£6,200</td><td style="text-align: right">{{ planYear }}</td><td style="text-align: right">{{ gridGrand }}</td><td style="text-align: right">{{ planDiff }}</td></tr></tfoot>
+</table></div>
+<p class="m" style="margin: 10px 0 0">Set once a year, then adjusted with your approval when Birch spots a category drifting.</p></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPots }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">One-offs</h1><p class="m" style="margin: 4px 0 0">Each pot works out what to set aside per cycle so the money is there on the day.</p></div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 17px">Watch list: next 3 cycles</h2>
+<p class="m" style="margin: 0">Birch warns you one cycle ahead, on Home and by WhatsApp, and says whether the pot covers it.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #E6EBE7; border-radius: 10px">
+<div style="flex: 1 1 220px"><p style="margin: 0; font-weight: 600">Car service and MOT · £450</p><p class="m" style="margin: 2px 0 0">January cycle, due 14 January · no pot</p></div>
+<span style="padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ wBg }}; color: {{ wFg }}">{{ wText }}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #E6EBE7; border-radius: 10px">
+<div style="flex: 1 1 220px"><p style="margin: 0; font-weight: 600">Nothing due</p><p class="m" style="margin: 2px 0 0">February cycle</p></div>
+<span style="padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #EEF1EE; color: #3F4A44">Clear</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #E6EBE7; border-radius: 10px">
+<div style="flex: 1 1 220px"><p style="margin: 0; font-weight: 600">Boiler service · £260</p><p class="m" style="margin: 2px 0 0">March cycle · pot reaches £260 in February</p></div>
+<span style="padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: #E4F1EA; color: #124A33">Covered by its pot</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px">
+<sc-for list="{{ pots }}" as="p" hint-placeholder-count="4">
+<div class="c" style="display: flex; flex-direction: column; gap: 8px">
+<h2 class="h" style="font-size: 17px">{{ p.name }}</h2>
+<p class="m" style="margin: 0">{{ p.due }}</p>
+<p class="h" style="font-size: 24px; color: #1D6B4B">{{ p.per }}</p>
+<div class="bar"><div style="height: 8px; background: #1D6B4B; width: {{ p.pct }}"></div></div>
+<p class="m" style="margin: 0">{{ p.progress }}</p>
+</div>
+</sc-for>
+</div>
+<p class="m" style="margin: 0">Total set aside per cycle: £550.</p>
+</div>
+</sc-if>
+
+<sc-if value="{{ isLoans }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">Loans</h1><p class="m" style="margin: 4px 0 0">£7,350 outstanding across 3 loans, £480 a cycle.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px">
+<div class="c"><h2 class="h" style="font-size: 17px">Car repair loan</h2><p class="h" style="font-size: 24px; margin-top: 8px">£1,800</p><p class="m" style="margin: 4px 0 0">£150 a cycle · 12 payments left</p><p style="margin: 8px 0 0; font-weight: 600">Clears November 2027</p></div>
+<div class="c"><h2 class="h" style="font-size: 17px">Sofa finance (0%)</h2><p class="h" style="font-size: 24px; margin-top: 8px">£1,950</p><p class="m" style="margin: 4px 0 0">£130 a cycle · 15 payments left</p><p style="margin: 8px 0 0; font-weight: 600">Clears February 2028</p></div>
+<div class="c" style="border-color: #1D6B4B"><h2 class="h" style="font-size: 17px">Family loan</h2><p class="h" style="font-size: 24px; margin-top: 8px">£3,600</p><p class="m" style="margin: 4px 0 0">{{ famLine }}</p><p style="margin: 8px 0 0; font-weight: 600; color: #1D6B4B">{{ famClears }}</p></div>
+</div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 17px">What if you pay more on the family loan?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ pays }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #C9D2CB; font-weight: 600; font-size: 14px; background: {{ o.bg }}; color: {{ o.fg }}">{{ o.label }}</button>
+</sc-for>
+</div>
+<p style="margin: 0">{{ famNote }}</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSubs }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">Subscriptions</h1><p class="m" style="margin: 4px 0 0">7 recurring charges found across Investec and Amex: £109.93 a month, £1,319.16 a year.</p></div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ subs }}" as="s" hint-placeholder-count="7">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; border: 1px solid #E6EBE7; border-radius: 10px">
+<div style="flex: 1 1 200px"><p style="margin: 0; font-weight: 600">{{ s.name }}</p><p class="m" style="margin: 2px 0 0">{{ s.detail }}</p></div>
+<span style="padding: 6px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; background: {{ s.bg }}; color: {{ s.fg }}">{{ s.flag }}</span>
+<sc-if value="{{ s.live }}" hint-placeholder-val="{{ true }}"><button class="g" onClick="{{ s.cancel }}">Cancel this</button></sc-if>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ hasDraft }}" hint-placeholder-val="{{ false }}">
+<div class="c" style="border-color: #1D6B4B; display: flex; flex-direction: column; gap: 8px">
+<h2 class="h" style="font-size: 17px">Cancellation prepared: {{ draftName }}</h2>
+<p style="margin: 0">1. The merchant's cancellation page and steps are listed for you to follow.</p>
+<p style="margin: 0">2. A cancellation email is drafted in case they need it in writing. You send it.</p>
+<p style="margin: 0">3. Birch checks the next statement and tells you whether the charge has stopped.</p>
+<p class="m" style="margin: 0">Birch never signs in to the merchant or your bank.</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isQuery }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<div><h1 class="h" style="font-size: 28px">Query</h1><p class="m" style="margin: 4px 0 0">Filter the ledger and the total follows. Ten sample rows shown.</p></div>
+<div class="c" style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="flex: 0 0 70px">Account</span>
+<sc-for list="{{ accts }}" as="f" hint-placeholder-count="3"><button onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9D2CB; font-weight: 600; font-size: 13px; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button></sc-for></div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span class="m" style="flex: 0 0 70px">Category</span>
+<sc-for list="{{ cats }}" as="f" hint-placeholder-count="5"><button onClick="{{ f.pick }}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #C9D2CB; font-weight: 600; font-size: 13px; background: {{ f.bg }}; color: {{ f.fg }}">{{ f.label }}</button></sc-for></div>
+<p class="h" style="font-size: 20px">{{ qSummary }}</p>
+<div style="overflow-x: auto"><table class="t" style="min-width: 520px">
+<thead><tr><th scope="col" style="width: 14%">Date</th><th scope="col" style="width: 30%">Merchant</th><th scope="col" style="width: 22%">Category</th><th scope="col" style="width: 16%">Account</th><th scope="col" style="width: 18%; text-align: right">Amount</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<tr><td>{{ r.date }}</td><th scope="row">{{ r.merchant }}</th><td>{{ r.cat }}</td><td>{{ r.acct }}</td><td style="text-align: right">{{ r.amt }}</td></tr>
+</sc-for>
+</tbody>
+</table></div>
+</div>
+</div>
+</sc-if>
+
+</main>
+
+<sc-if value="{{ agentOpen }}" hint-placeholder-val="{{ true }}">
+<aside aria-label="Birch, the assistant" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 17px">Needs you</h2>
+<div style="padding: 10px; border-radius: 10px; background: #FBE6E4"><p style="margin: 0; font-weight: 600; color: #8C1F1F">£450 car service due in January, not covered</p><button class="g" style="margin-top: 8px" onClick="{{ goPots }}">View one-offs</button></div>
+<div style="padding: 10px; border-radius: 10px; background: #FBE6E4"><p style="margin: 0; font-weight: 600; color: #8C1F1F">Shopping is £79 over budget</p><button class="g" style="margin-top: 8px" onClick="{{ goBudget }}">View budget</button></div>
+<div style="padding: 10px; border-radius: 10px; background: #FCEBD5"><p style="margin: 0; font-weight: 600; color: #8A4307">Audible charged twice this cycle</p><button class="g" style="margin-top: 8px" onClick="{{ goSubs }}">View subscriptions</button></div>
+<div style="padding: 10px; border-radius: 10px; background: #E4F1EA"><p style="margin: 0; font-weight: 600; color: #124A33">{{ ruleText }}</p><sc-if value="{{ ruleOpen }}" hint-placeholder-val="{{ true }}"><button class="g" style="margin-top: 8px" onClick="{{ approveRule }}">Approve rule</button></sc-if></div>
+</div>
+<div class="c" style="display: flex; flex-direction: column; gap: 10px">
+<h2 class="h" style="font-size: 17px">Ask Birch</h2>
+<sc-for list="{{ asks }}" as="a" hint-placeholder-count="3">
+<button onClick="{{ a.pick }}" style="min-height: 44px; padding: 8px 12px; text-align: left; border-radius: 10px; border: 1px solid #C9D2CB; font-size: 14px; font-weight: 500; background: {{ a.bg }}; color: #17211C">{{ a.q }}</button>
+</sc-for>
+<sc-if value="{{ hasAnswer }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 12px; border-radius: 10px; background: #F4F6F3">
+<p style="margin: 0">{{ answer }}</p>
+<p class="m" style="margin: 8px 0 0; font-weight: 600">Source: {{ source }}</p>
+</div>
+</sc-if>
+<p class="m" style="margin: 0">Also reachable on WhatsApp and from Claude chat. It reads and proposes; you approve.</p>
+</div>
+</aside>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'home', agent: true, step: 0, accepted: {}, view: 'cycle', pay: 200, selM: 11, selC: 'All', warn: false, open: { 'Groceries': true }, cancelled: {}, draft: '', acct: 'All', cat: 'All', ask: -1, rule: false };
+  }
+  renderVals() {
+    var self = this, s = this.state;
+    var on = function (a) { return a ? '#1D6B4B' : '#FFFFFF'; };
+    var onFg = function (a) { return a ? '#FFFFFF' : '#17211C'; };
+    var go = function (k) { return function () { self.setState({ screen: k }); }; };
+    var nav = [['home', 'Home', 'M4 11l8-7 8 7v9H4z'], ['import', 'Import', 'M12 4v11M7 10l5 5 5-5M5 20h14'], ['spend', 'Spending', 'M5 20V10M12 20V4M19 20v-7'], ['budget', 'Budget', 'M4 6h16v12H4zM4 10h16'], ['pots', 'One-offs', 'M5 6h14v14H5zM5 10h14M9 3v4M15 3v4'], ['loans', 'Loans', 'M4 18l6-6 4 4 6-8'], ['subs', 'Subscriptions', 'M4 12a8 8 0 0114-5M20 12a8 8 0 01-14 5M18 3v4h-4M6 21v-4h4'], ['insights', 'Insights', 'M12 3a6 6 0 00-3 11v3h6v-3a6 6 0 00-3-11zM10 21h4'], ['query', 'Query', 'M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4']].map(function (n) {
+      var a = s.screen === n[0];
+      return { label: n[1], icon: n[2], go: go(n[0]), bg: a ? '#E6F0EA' : 'transparent', fg: a ? '#10261D' : '#C9D9D0' };
+    });
+    var steps = ['1 Upload', '2 Reconcile', '3 Review', '4 Posted'].map(function (l, i) {
+      return { label: l, bg: i === s.step ? '#1D6B4B' : (i < s.step ? '#E4F1EA' : '#E6EBE7'), fg: i === s.step ? '#FFFFFF' : (i < s.step ? '#124A33' : '#3F4A44') };
+    });
+    var queue = [['The Coffee Hatch', '£7.40 · Investec card · suggested Eating out'], ['Amazon Marketplace', '£42.99 · Amex · suggested Shopping'], ['TfL Travel', '£18.60 · Investec card · suggested Transport']].map(function (q, i) {
+      var done = !!s.accepted[i];
+      return { merchant: q[0], detail: q[1], open: !done, status: done ? 'Rule saved' : 'Needs review', bg: done ? '#E4F1EA' : '#FCEBD5', fg: done ? '#124A33' : '#8A4307',
+        accept: function () { var a = Object.assign({}, s.accepted); a[i] = true; self.setState({ accepted: a }); } };
+    });
+
+    var MO = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'];
+    var twelve = function (v) { var a = []; for (var i = 0; i < 12; i++) a.push(v); return a; };
+    var gbp = function (n) { return '£' + Math.round(n).toLocaleString('en-GB'); };
+    var sum = function (a) { return a.reduce(function (x, y) { return x + y; }, 0); };
+    var CATS = [
+      { n: 'Mortgage', b: 'Fixed', bud: 2400, v: twelve(2400) }, { n: 'Council tax', b: 'Fixed', bud: 240, v: twelve(240) },
+      { n: 'Energy and water', b: 'Fixed', bud: 310, v: [360, 385, 370, 330, 280, 240, 215, 205, 210, 245, 285, 296] },
+      { n: 'Insurance', b: 'Fixed', bud: 120, v: twelve(120) }, { n: 'Loan repayments', b: 'Fixed', bud: 480, v: twelve(480) },
+      { n: 'One-off pots', b: 'Non-monthly', bud: 550, v: twelve(550) },
+      { n: 'Groceries', b: 'Flexible', bud: 900, v: [905, 780, 760, 795, 810, 770, 820, 865, 790, 805, 830, 742] },
+      { n: 'Eating out', b: 'Flexible', bud: 300, v: [410, 220, 245, 260, 300, 310, 335, 390, 280, 295, 310, 268] },
+      { n: 'Transport and fuel', b: 'Flexible', bud: 280, v: [230, 240, 215, 250, 265, 240, 255, 310, 225, 240, 235, 191] },
+      { n: 'Kids', b: 'Flexible', bud: 350, v: [520, 300, 290, 330, 340, 310, 320, 280, 460, 330, 345, 310] },
+      { n: 'Shopping', b: 'Flexible', bud: 270, v: [690, 180, 210, 240, 260, 230, 250, 300, 270, 255, 290, 349] }
+    ];
+    var SUBS = { 'Groceries': [['Supermarkets', 0.62], ['Online delivery', 0.26], ['Top-up shops', 0.12]], 'Eating out': [['Restaurants', 0.55], ['Takeaway', 0.27], ['Coffee', 0.18]],
+      'Transport and fuel': [['Fuel', 0.52], ['Public transport', 0.30], ['Parking and taxis', 0.18]], 'Kids': [['Clubs and activities', 0.45], ['Clothing', 0.25], ['School', 0.20], ['Toys and treats', 0.10]],
+      'Shopping': [['Clothing', 0.38], ['Home', 0.30], ['Online marketplaces', 0.22], ['Gifts', 0.10]], 'Energy and water': [['Gas and electricity', 0.82], ['Water', 0.18]] };
+    var PAL = ['#1F4E79', '#2F6FA8', '#6FA3D0', '#B5D0E8'];
+    var split = function (name, v, i) { var d = SUBS[name], left = v, out = []; d.forEach(function (x, k) { var sh = x[1] + (k < d.length - 1 ? (((i * 7 + k * 3) % 5) - 2) / 100 : 0); var amt = k === d.length - 1 ? left : Math.round(v * sh); left -= amt; out.push({ name: x[0], v: amt, bg: PAL[k] }); }); return out; };
+    CATS.forEach(function (c) { c.tot = sum(c.v); c.avg = c.tot / 12; c.over = sum(c.v.map(function (x) { return Math.max(0, x - c.bud); })); c.nOver = c.v.filter(function (x) { return x > c.bud; }).length; });
+    var byBucket = function (b, i) { return sum(CATS.filter(function (c) { return c.b === b; }).map(function (c) { return c.v[i]; })); };
+    var totals = MO.map(function (m, i) { return sum(CATS.map(function (c) { return c.v[i]; })); });
+    var grand = sum(totals), avgTot = grand / 12;
+    var selCat = CATS.filter(function (c) { return c.n === s.selC; })[0];
+    var series = selCat ? selCat.v : totals, lineVal = selCat ? selCat.bud : 6200;
+    var sc = 170 / Math.max(Math.max.apply(null, series), lineVal);
+    var cols = MO.map(function (m, i) {
+      var a = i === s.selM;
+      var segs = selCat ? (SUBS[selCat.n] ? split(selCat.n, series[i], i).map(function (u) { return { h: Math.round(u.v * sc), bg: u.bg }; }) : [{ h: Math.round(series[i] * sc), bg: '#2F5D8A' }]) : [{ h: Math.round(byBucket('Fixed', i) * sc), bg: '#1D6B4B' }, { h: Math.round(byBucket('Non-monthly', i) * sc), bg: '#7FB79B' }, { h: Math.round(byBucket('Flexible', i) * sc), bg: '#2F5D8A' }];
+      return { label: m, segs: segs, ring: a ? '#17211C' : 'transparent', fg: a ? '#17211C' : '#55615A', aria: m + ' cycle, ' + gbp(series[i]), pick: function () { self.setState({ selM: i }); } };
+    });
+    var catChips = [{ n: 'All' }].concat(CATS.filter(function (c) { return c.b !== 'Non-monthly' && c.tot !== c.bud * 12; })).map(function (c) { var a = s.selC === c.n; return { label: c.n === 'All' ? 'All spending' : c.n, bg: on(a), fg: onFg(a), pick: function () { self.setState({ selC: c.n }); } }; });
+    var legend = selCat ? (SUBS[selCat.n] ? SUBS[selCat.n].map(function (x, k) { return { label: x[0], bg: PAL[k] }; }) : [{ label: selCat.n, bg: '#2F5D8A' }]) : [{ label: 'Fixed', bg: '#1D6B4B' }, { label: 'Non-monthly', bg: '#7FB79B' }, { label: 'Flexible', bg: '#2F5D8A' }];
+    var mMax = Math.max.apply(null, CATS.map(function (c) { return c.v[s.selM]; }));
+    var detail = CATS.map(function (c) {
+      var v = c.v[s.selM], d = (v - c.avg) / c.avg, hi = d > 0.15, lo = d < -0.15;
+      var has = !!SUBS[c.n], op = has && !!s.open[c.n];
+      var subs = has ? split(c.n, v, s.selM).map(function (u) { return { name: u.name, amt: gbp(u.v), bg: u.bg, w: Math.round(u.v / v * 100) + '%', share: Math.round(u.v / v * 100) + '%' }; }) : [];
+      return { hasSubs: has, noSubs: !has, open: op, subs: subs, toggleLabel: op ? 'Hide' : 'Break down', toggle: function () { var o = Object.assign({}, s.open); o[c.n] = !o[c.n]; self.setState({ open: o }); },
+        name: c.n, amt: gbp(v), w: Math.round(v / mMax * 100) + '%', bar: hi ? '#C2552D' : (c.b === 'Flexible' ? '#2F5D8A' : '#1D6B4B'),
+        note: hi ? '+' + Math.round(d * 100) + '% vs average' : (lo ? Math.round(d * 100) + '% vs average' : 'In line'), fg: hi ? '#A12626' : (lo ? '#1D5B8A' : '#55615A') };
+    });
+    var heat = function (v, avg) { var r = v / avg; return r > 1.15 ? '#FBDCCB' : (r > 1.05 ? '#FDF0E6' : (r < 0.85 ? '#D9E9F5' : (r < 0.95 ? '#EDF4FA' : '#FFFFFF'))); };
+    var grid = CATS.map(function (c) { return { name: c.n, total: gbp(c.tot), cells: c.v.map(function (v) { return { t: gbp(v), bg: heat(v, c.avg) }; }) }; });
+    var hMax = Math.max.apply(null, totals);
+    var homeCols = MO.map(function (m, i) { return { label: m, h: Math.round(totals[i] / hMax * 100), bg: i === 11 ? '#1D6B4B' : (totals[i] > 6200 ? '#C2552D' : '#A9C9B8') }; });
+    var nOverTot = totals.filter(function (t) { return t > 6200; }).length;
+    var flex = CATS.filter(function (c) { return c.over >= 100; }).sort(function (a, b) { return b.over - a.over; });
+    var openCat = function (n) { return function () { self.setState({ screen: 'spend', selC: n }); }; };
+    var tips = flex.map(function (c) {
+      var peak = c.v.indexOf(Math.max.apply(null, c.v));
+      return { kind: 'Over budget', bg: '#FBE6E4', fg: '#8C1F1F', title: c.n + ' ran over in ' + c.nOver + ' of 12 cycles',
+        body: 'Average ' + gbp(c.avg) + ' a cycle against a ' + gbp(c.bud) + ' budget. The peak was ' + gbp(c.v[peak]) + ' in the ' + MO[peak] + ' cycle.', amount: c.over, save: gbp(c.over) + ' a year', cta: 'See the cycles', go: openCat(c.n) };
+    });
+    tips.push({ kind: 'Subscriptions', bg: '#FCEBD5', fg: '#8A4307', title: 'Two subscriptions look droppable', body: 'Audible was charged twice this cycle and Disney+ is new since the last import. Together they cost £19.98 a month.', amount: 239.76, save: '£239.76 a year', cta: 'Review subscriptions', go: go('subs') });
+    tips.sort(function (a, b) { return b.amount - a.amount; });
+    var tipSum = sum(tips.map(function (t) { return t.amount; }));
+    var PL = ['Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], one = { 1: 450, 3: 260, 7: 3000, 8: 960 }, pSc = 160 / 9200;
+    var planCols = PL.map(function (m, i) { var e = one[i] || 0; return { label: m, base: Math.round(6200 * pSc), extra: Math.max(e ? 3 : 0, Math.round(e * pSc)), tag: e ? gbp(e) : '', xbg: i === 1 ? '#A12626' : '#D98A2B', xfg: i === 1 ? '#8C1F1F' : '#8A4307' }; });
+    var planRows = CATS.map(function (c) { var d = c.bud * 12 - c.tot; return { name: c.n, bucket: c.b, per: gbp(c.bud), year: gbp(c.bud * 12), actual: gbp(c.tot), diff: d === 0 ? 'On plan' : (d > 0 ? gbp(d) + ' under' : gbp(-d) + ' over'), fg: d < 0 ? '#A12626' : (d > 0 ? '#1D6B4B' : '#55615A') }; });
+    var pd = 74400 - grand;
+    var pots = [
+      { name: 'Car insurance renewal', due: '£960 due August 2027', per: '£90 a cycle', pct: '25%', progress: '£240 saved, £720 to go over 8 cycles' },
+      { name: 'Summer holiday', due: '£3,000 due July 2027', per: '£300 a cycle', pct: '30%', progress: '£900 saved, £2,100 to go over 7 cycles' },
+      { name: 'Boiler service', due: '£260 due March 2027', per: '£60 a cycle', pct: '31%', progress: '£80 saved, £180 to go over 3 cycles' },
+      { name: 'Christmas 2027', due: '£1,200 due December 2027', per: '£100 a cycle', pct: '0%', progress: '£0 saved, £1,200 to go over 12 cycles' }
+    ];
+    var fam = { 200: ['£200 a cycle · 18 payments left', 'Clears May 2028', 'At £200 a cycle it clears in May 2028. It is interest-free, so paying more only brings the date forward.'],
+      250: ['£250 a cycle · 15 payments left', 'Clears February 2028', 'At £250 a cycle it clears in February 2028, 3 months sooner. Flexible budget drops by £50 a cycle.'],
+      300: ['£300 a cycle · 12 payments left', 'Clears November 2027', 'At £300 a cycle it clears in November 2027, 6 months sooner. Flexible budget drops by £100 a cycle.'] }[s.pay];
+    var pays = [200, 250, 300].map(function (v) { var a = s.pay === v; return { label: '£' + v + ' a cycle', bg: on(a), fg: onFg(a), pick: function () { self.setState({ pay: v }); } }; });
+    var subs = [['Netflix', '£18.99 a month · Amex', 'Up £1 since October', 1], ['Spotify', '£17.99 a month · Amex', 'No change', 0], ['Gym membership', '£34.99 a month · Investec direct debit', 'No change', 0], ['iCloud+', '£8.99 a month · Amex', 'No change', 0], ['Amazon Prime', '£8.99 a month · Amex', 'No change', 0], ['Disney+', '£10.99 a month · Amex', 'New since last import', 1], ['Audible', '£8.99 a month · Amex', 'Charged twice this cycle', 2]].map(function (x, i) {
+      var c = !!s.cancelled[i];
+      return { name: x[0], detail: x[1], live: !c, flag: c ? 'Cancel requested' : x[2],
+        bg: c ? '#E4F1EA' : (x[3] === 2 ? '#FBE6E4' : (x[3] === 1 ? '#FCEBD5' : '#EEF1EE')), fg: c ? '#124A33' : (x[3] === 2 ? '#8C1F1F' : (x[3] === 1 ? '#8A4307' : '#3F4A44')),
+        cancel: function () { var m = Object.assign({}, s.cancelled); m[i] = true; self.setState({ cancelled: m, draft: x[0] }); } };
+    });
+    var tx = [['12 Nov', 'Tesco', 'Groceries', 'Amex', 86.40], ['11 Nov', 'Shell', 'Transport', 'Investec', 62.10], ['10 Nov', 'Ocado', 'Groceries', 'Amex', 124.35], ['9 Nov', 'Amazon', 'Shopping', 'Amex', 42.99], ['8 Nov', 'Pizza Express', 'Eating out', 'Amex', 58.20], ['6 Nov', 'Waitrose', 'Groceries', 'Investec', 47.80], ['5 Nov', 'TfL Travel', 'Transport', 'Investec', 18.60], ['4 Nov', 'John Lewis', 'Shopping', 'Amex', 129.00], ['2 Nov', 'The Coffee Hatch', 'Eating out', 'Investec', 7.40], ['1 Nov', 'Sainsbury’s', 'Groceries', 'Amex', 71.25]];
+    var hit = tx.filter(function (t) { return (s.acct === 'All' || t[3] === s.acct) && (s.cat === 'All' || t[2] === s.cat); });
+    var total = hit.reduce(function (a, t) { return a + t[4]; }, 0);
+    var chip = function (key, list) { return list.map(function (l) { var a = s[key] === l; var u = {}; u[key] = l; return { label: l, bg: on(a), fg: onFg(a), pick: function () { self.setState(u); } }; }); };
+    var qa = [['How much went on groceries in November?', '£742 of a £900 budget, across 19 transactions. £158 was left over.', '19 ledger rows: 11 Investec, 8 Amex'],
+      ['When will the family loan clear?', 'May 2028 at £200 a cycle. At £300 a cycle it clears in November 2027, 6 months sooner.', 'Loan schedule, 18 payments remaining'],
+      ['Which subscriptions went up?', 'Netflix rose from £17.99 to £18.99 in October. Nothing else changed price.', '3 Amex rows, August to October']];
+    var asks = qa.map(function (q, i) { return { q: q[0], bg: s.ask === i ? '#E4F1EA' : '#FFFFFF', pick: function () { self.setState({ ask: i }); } }; });
+    return {
+      isSpend: s.screen === 'spend', isInsights: s.screen === 'insights', goSpend: go('spend'), goInsights: go('insights'),
+      cols: cols, catChips: catChips, legend: legend, lineY: 20 + Math.round(lineVal * sc), lineLabel: selCat ? 'Budget ' + gbp(lineVal) + ' a cycle' : 'Total budget £6,200 a cycle',
+      spendTitle: (selCat ? selCat.n : 'All spending') + ' · ' + gbp(sum(series)) + ' over 12 cycles, ' + gbp(sum(series) / 12) + ' a cycle on average',
+      detailTitle: MO[s.selM] + ' cycle by category · ' + gbp(totals[s.selM]) + ' in total', detail: detail,
+      grid: grid, gridTotals: totals.map(function (t) { return { t: gbp(t) }; }), gridGrand: gbp(grand),
+      homeCols: homeCols, homeTrend: 'Average ' + gbp(avgTot) + ' a cycle. ' + nOverTot + ' of 12 cycles ran over the £6,200 budget, shown in orange.',
+      tips: tips, topTips: tips.slice(0, 2), tipTotal: '£' + tipSum.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' a year',
+      planCols: planCols, planRows: planRows, planYear: gbp(74400), planGap: pd >= 0 ? gbp(pd) + ' under the plan' : gbp(-pd) + ' over the plan', planDiff: pd >= 0 ? gbp(pd) + ' under' : gbp(-pd) + ' over',
+      goPots: go('pots'), warnOpen: !s.warn, warnDone: s.warn, planWarn: function () { self.setState({ warn: true }); },
+      wText: s.warn ? 'Planned: January flexible £1,650' : 'Not covered: £450 to find', wBg: s.warn ? '#E4F1EA' : '#FBE6E4', wFg: s.warn ? '#124A33' : '#8C1F1F',
+      nav: nav, goHome: go('home'), goBudget: go('budget'), goSubs: go('subs'),
+      isHome: s.screen === 'home', isImport: s.screen === 'import', isBudget: s.screen === 'budget', isPots: s.screen === 'pots', isLoans: s.screen === 'loans', isSubs: s.screen === 'subs', isQuery: s.screen === 'query',
+      agentOpen: s.agent, agentLabel: s.agent ? 'Hide Birch' : 'Ask Birch', toggleAgent: function () { self.setState({ agent: !s.agent }); },
+      steps: steps, step0: s.step === 0, step1: s.step === 1, step2: s.step === 2, step3: s.step === 3,
+      nextStep: function () { self.setState({ step: Math.min(3, s.step + 1) }); }, resetImport: function () { self.setState({ step: 0, accepted: {} }); },
+      queue: queue,
+      isCycle: s.view === 'cycle', isYear: s.view === 'year', showCycle: function () { self.setState({ view: 'cycle' }); }, showYear: function () { self.setState({ view: 'year' }); },
+      cycleBg: on(s.view === 'cycle'), cycleFg: onFg(s.view === 'cycle'), yearBg: on(s.view === 'year'), yearFg: onFg(s.view === 'year'),
+      pots: pots, pays: pays, famLine: fam[0], famClears: fam[1], famNote: fam[2],
+      subs: subs, hasDraft: !!s.draft, draftName: s.draft,
+      accts: chip('acct', ['All', 'Investec', 'Amex']), cats: chip('cat', ['All', 'Groceries', 'Eating out', 'Shopping', 'Transport']),
+      rows: hit.map(function (t) { return { date: t[0], merchant: t[1], cat: t[2], acct: t[3], amt: '£' + t[4].toFixed(2) }; }),
+      qSummary: hit.length + (hit.length === 1 ? ' transaction' : ' transactions') + ' · £' + total.toFixed(2),
+      asks: asks, hasAnswer: s.ask >= 0, answer: s.ask >= 0 ? qa[s.ask][1] : '', source: s.ask >= 0 ? qa[s.ask][2] : '',
+      ruleOpen: !s.rule, ruleText: s.rule ? 'Rule saved: TfL Travel goes to Transport' : 'Proposed rule: TfL Travel goes to Transport', approveRule: function () { self.setState({ rule: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

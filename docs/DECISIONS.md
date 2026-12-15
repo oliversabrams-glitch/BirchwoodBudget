@@ -1,0 +1,96 @@
+# Decisions log
+
+Taken by the coordinator without check-in, per the build prompt. Newest at the bottom.
+
+## Recon (Section 0)
+
+### Gate 0: repo visibility
+- `gh api repos/oliversabrams-glitch/BirchwoodBudget --jq .visibility` returned `public` (2026-12-15).
+- Gate 0 stopped the run. Oli then instructed in session: "you can build it whilst its public" / "but make sure it is
+  a branch". Building proceeds on the orphan `rebuild` branch. **Open:** the repo is still public, and `main` still
+  carries the five real statement PDFs publicly. Making it private is Oli's action (Settings → General → Danger
+  Zone → Change visibility).
+
+### `main` before the run
+- `git log -1 main` = `4d745ec173a125424725faa596292d32397f71f3 Add files via upload`.
+
+### Old board (`index.html` on `main`, read from `../birchwood-old`)
+- **`parseInvestecStatement(text)`** works on pdf.js text items joined with `\n`:
+  1. **Drops everything from the first `Card Transactions for` onward** (`text.slice(0, indexOf(...))`), so card
+     sections were never imported. The new parser must include them (spec A.2).
+  2. Splits into trimmed, non-empty lines. A transaction starts at a date line, in either `dd.mm.yyyy` (old
+     layout) or `d MMM yyyy` (layout from mid-2026). An immediately following second date line (transaction
+     date) is skipped.
+  3. Collects description lines until the next date or amount line, skipping header and footer noise
+     (`Investec Bank plc`, `Prudential`, `Page `, `Posting date`, `Balance brought`, `Balance as at`, `Total`,
+     `Transaction date`, `Transaction details`, `Money out`, `Money in`, `Balance`, `Important information`).
+     Strips `~~…` tokens.
+  4. Amounts match `^[\d,]+\.\d{2}(CR|DR)?$`. `DR` = negative balance.
+  5. `BROUGHT FORWARD` / `CARRIED FORWARD` rows set the running balance only.
+  6. Direction comes from the running balance (balance went up = money in). With no balance on the row it falls
+     back to a keyword heuristic (`FASTER PAYMENT|PAYROLL|INTERNAL TRANSFER FROM|…`) or a `CR` suffix.
+     **That fallback is a guess and is not carried over** (Binding rule 2): an undetermined direction fails the
+     reconciliation gate.
+  7. Uses `parseFloat` (floats). **Not carried over**: the new parser is integer pence end to end.
+  8. Never checks against the printed closing balance. **New:** per-statement reconciliation gate.
+- **17 keyword category rules** (`CAT_RULES`, first match wins, case-insensitive substring), as category → keyword count:
+  Income 5, Nanny 2, Mortgage 4, Utilities 2, Council Tax 2, Insurance 4, Pets 4, Telecoms 2, Transport 2,
+  Education 6, Groceries 6, Shopping 2, Dining 4, Subscriptions 9, Transfers 3, Fees 1, Entertainment 4.
+  Unmatched = `Other`.
+- **Decision (seed rules):** the 17 rules carry over as seed rules, keeping all 17 categories and their order as
+  priority. Keywords that name **individual people, employers or payroll payers, Oli's own name, children's
+  schools, nursery or religious institutions, the local council, or small local businesses** are personal data
+  derived from his statements. They are **left out of the repo** (Binding rule 5). The retained generic keywords
+  (national brands and generic words such as PAYROLL, NANNY, NURSERY, COUNCIL TAX, INTERNAL TRANSFER,
+  ACCOUNT FEE) are listed in `src/lib/categorise/seed-rules.ts`. Oli re-adds the personal ones through the app
+  (corrections become learned rules), or from a git-ignored local seed file (see RUNBOOK). `ORM` (Mortgage) is
+  kept, but matched on word boundaries: as a bare substring it would hit "FORM", "PLATFORM" and so on.
+  `GOCARDLESS` is not seeded: it is a payment processor for many merchants, so mapping it to Education is a guess.
+- Old categories list (`ALL_CATEGORIES`) seeds the top-level categories. Sub-categories start empty (none exist
+  in the old data, so none are invented).
+
+### Statement PDFs (structure only, no data recorded)
+- All five extract as real text with `pdftotext` (not scans). 1–2 pages each.
+- Each has exactly one `Posting date` / `Money out` / `Money in` / `Balance` header and one brought-forward and one
+  carried-forward balance row. Balances can carry a `DR` suffix.
+- **None of the five contains a `Card Transactions for` section.** Card-section parsing is therefore built and
+  tested on synthetic fixtures modelled on the old parser's knowledge only, and is **UNVERIFIED against real
+  statements**.
+
+### Mock-up (`docs/design/mockup.dc.html`) — screens and interactions
+- **Shell:** top row with a "Sample data, not your figures" badge, an "imported to" date badge, and an agent panel
+  toggle. Evergreen sidebar nav (9 items with icons). Content area. Agent panel on the right. Phone: stacks.
+- **Home:** hero ring (% of budget spent, last closed cycle); under/over; safe-to-spend next cycle; into pots;
+  loans left; one-off warning card (actions: "Plan the cycle around it" → done state, "See pots"); bucket bars;
+  12-cycle trend (→ Spending); top savings pointers (→ Insights); coming up.
+- **Import:** 4 steps. (0) upload; (1) reconcile (opening + transactions = closing, per statement); (2) review queue,
+  with an accept action per item; (3) posted (→ Home, or import another).
+- **Spending:** filter chips (all buckets or one category); 12-cycle stacked column chart with clickable columns;
+  selected-cycle breakdown vs 12-cycle average, with rows that expand to sub-categories; cycle × category heat
+  grid (wide table, scrolls on phone).
+- **Insights:** pointer cards, each with a per-year figure and a link to its evidence; running total.
+- **Budget:** Cycle / Year toggle. Cycle = three bucket tables (budget / actual / left). Year = headline tiles,
+  next-12-cycles chart, plan-by-category table vs last 12 actual.
+- **One-offs (Pots):** pots with target, due date, per-cycle amount; watch list.
+- **Loans:** loan cards; what-if options (pick a payment change → new payoff).
+- **Subscriptions:** list with flags; "Cancel this" → cancel-requested state, with a prepared draft shown.
+- **Query:** filter chips (account / category etc.), ledger table, total that follows the filter.
+- **Agent panel:** "Needs you" items with links to Pots / Budget / Subscriptions; approve-rule proposal; Ask, with
+  suggested questions → an answer with sources.
+
+### Services available in this session (nothing created)
+- **Supabase for Birchwood: not available.** The session env holds `NEXT_PUBLIC_SUPABASE_URL` and keys for project
+  `bkrr…`, which is unreachable from here (proxy: connect_unreachable). Its identity could not be confirmed, so it is
+  not used. The proxy-connected host `chgl…supabase.co` is the Masterboard / kinetico-crm database (clinic tables);
+  per the data-safety rules, it is **never written to**.
+- **Vercel for Birchwood:** a Vercel MCP connector exists. A Birchwood project was not confirmed, and none will be
+  created. Section 5 stops at the runbook.
+- **Anthropic API key:** none in env (`ANTHROPIC_BASE_URL` is the session's own; no `ANTHROPIC_API_KEY`). The agent
+  ships "not configured", and its tests use a mocked client.
+
+## Build decisions
+- Branch naming: `rebuild` (orphan) + lane branches `lane/<x>-<name>`, as the prompt directs. The session's default
+  `claude/…` branch is not used for this work.
+- Worktrees live in `/home/user/wt/<lane>`.
+- Migration number blocks: Wave 0 `0001–0099`, A `0100–0199`, B `0200–0299`, C `0300–0399`, D `0400–0499`,
+  E `0500–0599`, F `0600–0699`, G `0700–0799`, H `0800–0899`, migration tooling `0900–0999`.
