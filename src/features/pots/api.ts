@@ -4,6 +4,7 @@
 import type { Db } from '@/lib/db/types';
 import type { Pence } from '@/lib/money';
 import type { CycleId, IsoDate } from '@/lib/types';
+import { NotImplemented } from '@/lib/types';
 
 export type PotView = {
   id: string;
@@ -66,4 +67,13 @@ export async function getComingUp(db: Db, asOf: IsoDate, cycles: number): Promis
   void asOf;
   void cycles;
   return []; // STUB until lane E
+}
+
+/**
+ * "Plan the cycle around it" (spec A.7): records that the given cycle's flexible budget absorbs this pot's
+ * shortfall, for that cycle only. Idempotent. Lane E implements.
+ */
+export async function planCycleAroundWarning(db: Db, potId: string, cycleId: CycleId): Promise<void> {
+  void db; void potId; void cycleId;
+  throw new NotImplemented('planCycleAroundWarning (lane E)');
 }
