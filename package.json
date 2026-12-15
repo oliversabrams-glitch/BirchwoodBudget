@@ -11,7 +11,10 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "db:migrate": "tsx scripts/migrate.ts",
-    "demo": "DEMO_MODE=1 next dev"
+    "demo": "DEMO_MODE=1 next dev",
+    "migrate:sheet-tab": "tsx scripts/migrate/sheet-tab.ts",
+    "migrate:loans": "tsx scripts/migrate/loans.ts",
+    "migrate:statements": "tsx scripts/migrate/statements.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
