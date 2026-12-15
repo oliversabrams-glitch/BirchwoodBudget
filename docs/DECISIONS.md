@@ -94,3 +94,6 @@ Taken by the coordinator without check-in, per the build prompt. Newest at the b
 - Worktrees live in `/home/user/wt/<lane>`.
 - Migration number blocks: Wave 0 `0001–0099`, A `0100–0199`, B `0200–0299`, C `0300–0399`, D `0400–0499`,
   E `0500–0599`, F `0600–0699`, G `0700–0799`, H `0800–0899`, migration tooling `0900–0999`.
+- Pushing while public: Oli chose "Push now while public" (2026-12-15). `rebuild` and lane branches are pushed as
+  work lands. They carry no statement data and no personal keywords. The repo is still public. Making it private
+  remains Oli's action.
