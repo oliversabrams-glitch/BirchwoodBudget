@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Db } from '@/lib/db/types';
 import { createAccount } from '@/lib/data/accounts';
 import { MemoryFileStore, setFileStore } from '@/lib/import/file-store';
@@ -11,6 +11,7 @@ import {
   confirmCsvImport, DuplicateStatementError, findOverlaps, getSavedMapping, getStatement, ImportError, listReviewItems, previewCsv,
   rejectStatement, resolveReviewItem,
 } from './pipeline';
+import { closeRecapHook, registerCloseRecapHook } from '@/features/agent/recap-hook';
 import { postHooks } from './post-hooks';
 
 let root: TestDb;
@@ -31,6 +32,8 @@ afterAll(async () => { await root.pg.close(); });
 beforeEach(async () => {
   store = new MemoryFileStore();
   setFileStore(store);
+  await root.query('delete from agent_recaps');
+  await root.query('delete from agent_proposals');
   await root.query('delete from import_audit');
   await root.query('delete from review_queue');
   await root.query('delete from category_history');
@@ -118,6 +121,24 @@ describe('stageUpload + approveStatement (Investec PDF)', () => {
       await expect(approveStatement(db, statementId)).rejects.toMatchObject({ code: 'not_reconciled' }); // not twice
     } finally {
       postHooks.pop();
+    }
+  });
+
+  it('posting a statement writes a close recap for its cycle (template when no model is configured)', async () => {
+    vi.stubEnv('ANTHROPIC_API_KEY', '');
+    vi.stubEnv('ANTHROPIC_MODEL', '');
+    registerCloseRecapHook();
+    registerCloseRecapHook(); // idempotent
+    try {
+      expect(postHooks.filter((h) => h === closeRecapHook)).toHaveLength(1);
+      const { statementId } = await stageUpload(db, { fileName: 'a.pdf', bytes: await pdf(), accountId: investec });
+      await approveStatement(db, statementId);
+      const recaps = await db.query<{ source: string }>('select source from agent_recaps where statement_id = $1', [statementId]);
+      expect(recaps).toEqual([{ source: 'template' }]);
+      expect(await events(statementId)).not.toContain('post_hook_failed');
+    } finally {
+      postHooks.splice(postHooks.indexOf(closeRecapHook), 1);
+      vi.unstubAllEnvs();
     }
   });
 

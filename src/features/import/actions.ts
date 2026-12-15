@@ -1,5 +1,6 @@
 'use server';
 import { revalidatePath } from 'next/cache';
+import { registerCloseRecapHook } from '@/features/agent/recap-hook';
 import { createAccount } from '@/lib/data/accounts';
 import { getDb } from '@/lib/db';
 import { CSV_DATE_FORMATS, type AmexCsvMapping, type CsvDateFormat, type CsvDelimiter } from '@/lib/import/amex-csv';
@@ -82,6 +83,7 @@ export async function confirmCsvAction(statementId: string, f: CsvForm): Promise
 
 export async function approveAction(statementId: string, acknowledgeOverlap: boolean): Promise<ActionResult> {
   try {
+    registerCloseRecapHook();
     await approveStatement(await getDb(), statementId, { acknowledgeOverlap });
     revalidatePath('/', 'layout');
     return { ok: true, message: null };
