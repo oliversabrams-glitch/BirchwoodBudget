@@ -45,7 +45,7 @@ Taken by the coordinator without check-in, per the build prompt. Newest at the b
   ACCOUNT FEE) are listed in `src/lib/categorise/seed-rules.ts`. Oli re-adds the personal ones through the app
   (corrections become learned rules), or from a git-ignored local seed file (see RUNBOOK). `ORM` (Mortgage) is
   kept, but matched on word boundaries: as a bare substring it would hit "FORM", "PLATFORM" and so on.
-  `GOCARDLESS` is not seeded: it is a payment processor for many merchants, so mapping it to Education is a guess.
+  One payment-processor keyword is not seeded: a processor serves many merchants, so mapping it to one category is a guess.
 - Old categories list (`ALL_CATEGORIES`) seeds the top-level categories. Sub-categories start empty (none exist
   in the old data, so none are invented).
 
@@ -126,3 +126,22 @@ Taken by the coordinator without check-in, per the build prompt. Newest at the b
   household. A candidate for a later additive trigger migration.
 - **Agent refusal fallbacks:** not enabled. The model comes only from `ANTHROPIC_MODEL`, so a server-side fallback model
   list would hard-code a model. A `refusal` stop reason is handled explicitly in the UI instead.
+
+## Wave 2 and final review decisions
+- **Over-budget alerts cover the current cycle and the cycle that just closed.** The brief said current only, but the
+  mock-up's alert ("Shopping is £79 over budget") is a closed-cycle figure.
+- **The close recap is registered from the Next-side approve action** (`registerCloseRecapHook`), not inside the import
+  module. `@/features/import/api` must load outside Next for the migration CLI, and its import-graph test (which also
+  follows lazy imports) stays unchanged. The recap runs after the posting transaction; a failure is audited and never
+  undoes the posting. With a model configured, approving a statement waits for the recap prose to be written.
+- **Agent tools are read-only.** Every tool call runs inside a read-only transaction, so Postgres refuses any write.
+  Rule proposals come from the recap step and stay pending until Oli approves them.
+- **Agent request shape:** model, `max_tokens` 16000, system, messages and tools only. No effort or thinking setting is
+  sent, so the configured model's defaults apply. Thinking blocks are passed back unchanged within an Ask.
+- **Figures in an answer that fail verification are still shown, marked "(unverified)"**, and pound amounts in the prose
+  that no verified figure backs are listed under "Not checked against the ledger. Do not rely on these."
+- **Phone layout (390px):** no page scrolls sideways. Wide tables (Query, the Budget fixed table, the Import statement
+  list) scroll inside their own card. On Query the amount sits next to the description, so it is mostly in view.
+- **The real-data scan covers every blob in the history of `rebuild`.** One line in this file named a payment-processor
+  keyword from the old board's rules (not statement data). It has been reworded; the earlier wording stays in the
+  branch history, because rewriting `rebuild` history would need a force-push.
