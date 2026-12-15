@@ -1,7 +1,11 @@
 # Status
 
-_Last updated: 2026-12-15. All lanes merged. Tagged `rebuild-v0.1.0`. Not deployed: no Birchwood Supabase or Vercel
-project exists yet (see `docs/RUNBOOK.md`)._
+_Last updated: 2026-12-15. All lanes merged. Not deployed: no Birchwood Supabase or Vercel project exists yet (see
+`docs/RUNBOOK.md`)._
+
+**Tag `rebuild-v0.1.0`:** created locally as an annotated tag on commit `2db181a` (the final gated code and docs).
+Pushing it was refused by this session's GitHub access (HTTP 403 on tag refs; branch pushes work). It is not on the
+remote. Oli can create it on GitHub (Releases, then "Draft a new release", tag `rebuild-v0.1.0`, target commit `2db181a`).
 
 | Lane | Scope | State | Review notes |
 |---|---|---|---|
