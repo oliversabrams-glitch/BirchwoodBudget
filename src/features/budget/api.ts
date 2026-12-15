@@ -5,6 +5,7 @@
 import type { Db } from '@/lib/db/types';
 import type { Pence } from '@/lib/money';
 import type { CycleId } from '@/lib/types';
+import { getCycleSummary, getSafeToSpendDetail } from './service';
 
 export type CycleBudgetSummary = {
   cycleId: CycleId;
@@ -22,14 +23,20 @@ export type SafeToSpend = {
   safeToSpendPence: Pence;
 };
 
+/** Budget vs net spend per bucket for a cycle. null when no budget is set for it. */
 export async function getCycleBudgetSummary(db: Db, cycleId: CycleId): Promise<CycleBudgetSummary | null> {
-  void db;
-  void cycleId;
-  return null; // STUB until lane D
+  return getCycleSummary(db, cycleId);
 }
 
+/**
+ * Safe-to-spend for a cycle (spec A.9). null = unknown (never a guess); use `getSafeToSpendDetail`
+ * from './service' to get the reason, the planned-around one-offs and whether the rollover is provisional.
+ * `flexibleBudgetPence` is net of any one-off the user has planned the cycle around.
+ */
 export async function getSafeToSpend(db: Db, cycleId: CycleId): Promise<SafeToSpend | null> {
-  void db;
-  void cycleId;
-  return null; // STUB until lane D
+  const d = await getSafeToSpendDetail(db, cycleId);
+  return d.known ? d.value : null;
 }
+
+export { getSafeToSpendDetail } from './service';
+export type { SafeToSpendDetail } from './service';
