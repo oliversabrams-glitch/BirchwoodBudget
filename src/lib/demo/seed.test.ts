@@ -174,7 +174,7 @@ describe('seeded database', () => {
     expect(loans.reduce((a, l) => a + l.payment_pence, 0)).toBe(48000);
     expect(loans.find((l) => l.name === 'Car repair loan')!.annual_rate_bp).toBeNull(); // unknown stays unknown
     expect(loans.every((l) => l.paid === 14)).toBe(true);
-    const subs = await db.query<{ merchant: string; last_amount_pence: number }>('select merchant, last_amount_pence from subscriptions');
+    const subs = await db.query<{ merchant: string; last_amount_pence: number }>("select merchant, last_amount_pence from subscriptions where status <> 'ignored'");
     expect(subs).toHaveLength(7);
     expect(subs.reduce((a, s) => a + s.last_amount_pence, 0)).toBe(10993); // 109.93 a month
     const kinds = await db.query<{ kind: string }>('select kind from subscription_events');

@@ -1,0 +1,11 @@
+.total { display: flex; flex-direction: column; gap: 2px; }
+.totalFigure { font-size: 30px; color: var(--primary); margin-top: 4px; font-family: var(--font-heading, inherit); font-weight: 600; }
+.pointer { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.text { flex: 1 1 300px; min-width: 0; }
+.text h2 { font-size: 17px; margin-top: 8px; overflow-wrap: anywhere; }
+.text p { margin: 6px 0 0; }
+.side { flex: 0 1 170px; display: flex; flex-direction: column; gap: 8px; }
+.figure { font-size: 22px; color: var(--primary); margin: 0; font-weight: 600; }
+.cycles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.cycles a { font-size: 13px; }
+@media (max-width: 480px) { .side { flex-basis: 100%; } }

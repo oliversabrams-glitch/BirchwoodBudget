@@ -1,13 +1,16 @@
-/** CONTRACT (Wave 0). Owned by the Subscriptions + Insights lane (F), which replaces the bodies. Other lanes import this. */
+/** CONTRACT. Owned by the Subscriptions + Insights lane (F). Other lanes import this. */
 import type { Db } from '@/lib/db/types';
+import { checkCancelledAfterImportImpl, detectSubscriptionsImpl } from './repo';
+
+export { cancelPlanFor, listSubscriptions, requestCancel, setSubscriptionIgnored, subscriptionTotals } from './repo';
+export type { Subscription, SubscriptionFlag, SubscriptionTotals } from './repo';
 
 /** After an import is posted: did any cancel-requested subscription stop charging? Records events. */
 export async function checkCancelledAfterImport(db: Db, statementId: string): Promise<void> {
-  void db;
-  void statementId; // STUB until lane F: nothing to check
+  await checkCancelledAfterImportImpl(db, statementId);
 }
 
 /** Re-detect recurring charges across both accounts and flag price rises, duplicates and new ones. */
 export async function detectSubscriptions(db: Db): Promise<void> {
-  void db; // STUB until lane F
+  await detectSubscriptionsImpl(db);
 }
