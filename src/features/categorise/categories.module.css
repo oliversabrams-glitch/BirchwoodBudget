@@ -1,0 +1,30 @@
+.reviewRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.reviewLink {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 16px;
+  border-radius: var(--radius-control); background: var(--primary); color: #fff; font-weight: 600; text-decoration: none;
+}
+.list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.cat { border: 1px solid var(--rule); border-radius: var(--radius-control); padding: 10px 12px; }
+.archived { opacity: 0.6; }
+.catHead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.catName { font-weight: 600; flex: 1 1 140px; min-width: 0; overflow-wrap: anywhere; }
+.subs { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+.sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini {
+  min-height: var(--tap); min-width: var(--tap); padding: 0 12px; border-radius: var(--radius-control);
+  border: 1px solid var(--rule-strong); background: #fff; color: var(--text-body); font: inherit; font-size: 13px; cursor: pointer;
+}
+.mini:disabled { opacity: 0.5; cursor: default; }
+.form { display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end; margin-top: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 150px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+.input {
+  min-height: var(--tap); width: 100%; padding: 0 10px; border-radius: var(--radius-control);
+  border: 1px solid var(--rule-strong); font: inherit; background: #fff; color: var(--text-body);
+}
+.error { color: var(--danger); margin-top: 8px; font-size: 14px; }
+.pattern { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }
+.off { opacity: 0.55; }
+.tagRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 0; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid var(--rule-strong); }
