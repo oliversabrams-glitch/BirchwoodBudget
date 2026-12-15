@@ -78,7 +78,7 @@ describe('buildTrend', () => {
 
 describe('buildWarning', () => {
   const base = {
-    potId: 'p1', name: 'Car service and MOT', amountPence: 45000, dueOn: '2027-01-14', cycleId: '2027-01',
+    potId: 'p1', oneOffId: 'p1', savedPence: 0, name: 'Car service and MOT', amountPence: 45000, dueOn: '2027-01-14', cycleId: '2027-01',
     covered: false, shortfallPence: 45000, flexibleBeforePence: 210000, flexibleAfterPence: 165000, planned: false,
   };
   it('none when there are no warnings', () => {
@@ -94,8 +94,10 @@ describe('buildWarning', () => {
     expect(w.shortfallPence).toBe(0);
     expect(w.canPlan).toBe(false);
   });
-  it('without a pot, or once planned, cannot plan', () => {
-    expect(buildWarning([{ ...base, potId: null }])!.canPlan).toBe(false);
+  it('a pot-less one-off can be planned (by oneOffId); once planned it cannot', () => {
+    const potless = buildWarning([{ ...base, potId: null, oneOffId: 'item-1' }])!;
+    expect(potless.canPlan).toBe(true);
+    expect(potless.oneOffId).toBe('item-1');
     expect(buildWarning([{ ...base, planned: true }])!.canPlan).toBe(false);
   });
   it('keeps unknown figures as null', () => {

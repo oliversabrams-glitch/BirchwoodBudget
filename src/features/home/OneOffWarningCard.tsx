@@ -56,7 +56,7 @@ export function OneOffWarningCard({ w }: { w: WarningVm }) {
         <div className={styles.warnActions}>
           {w.canPlan ? (
             <form action={action}>
-              <input type="hidden" name="potId" value={w.potId ?? ''} />
+              <input type="hidden" name="oneOffId" value={w.oneOffId} />
               <input type="hidden" name="cycleId" value={w.cycleId} />
               <Button type="submit" disabled={pending}>{pending ? 'Planning...' : `Plan ${month} around it`}</Button>
             </form>

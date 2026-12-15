@@ -105,6 +105,8 @@ export function trendAverage(cols: TrendColumn[]): { averagePence: Pence; cycles
 
 export type WarningVm = {
   potId: string | null;
+  /** Pot id for a pot, item id for a pot-less one-off: what planCycleAroundWarning takes. */
+  oneOffId: string;
   cycleId: CycleId;
   title: string;
   covered: boolean;
@@ -115,7 +117,7 @@ export type WarningVm = {
   dueOn: string;
   amountPence: Pence;
   name: string;
-  /** Plan button needs a pot to attach to. */
+  /** Uncovered and not yet planned (pot-less one-offs can be planned via oneOffId). */
   canPlan: boolean;
 };
 
@@ -125,6 +127,7 @@ export function buildWarning(warnings: OneOffWarning[]): WarningVm | null {
   if (!w) return null;
   return {
     potId: w.potId,
+    oneOffId: w.oneOffId,
     cycleId: w.cycleId,
     title: w.name,
     name: w.name,
@@ -135,7 +138,7 @@ export function buildWarning(warnings: OneOffWarning[]): WarningVm | null {
     flexibleAfterPence: w.flexibleAfterPence,
     dueOn: w.dueOn,
     amountPence: w.amountPence,
-    canPlan: w.potId !== null && !w.covered && !w.planned,
+    canPlan: !w.covered && !w.planned,
   };
 }
 

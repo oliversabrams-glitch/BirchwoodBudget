@@ -1,0 +1,21 @@
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 12px; border: 1px solid var(--rule); border-radius: var(--radius-sm);
+}
+.rowMain { flex: 1 1 220px; min-width: 0; }
+.rowMain p { margin: 0; }
+.rowMain p + p { margin-top: 2px; }
+.big { font-size: 24px; color: var(--primary); font-family: var(--font-heading); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label { font-size: 13px; font-weight: 600; }
+.input {
+  min-height: var(--tap); padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius-control);
+  font: inherit; background: var(--card); color: var(--text-body); width: 100%; min-width: 0;
+}
+.error { color: var(--red-fg); background: var(--red-bg); padding: 10px 12px; border-radius: var(--radius-sm); font-weight: 600; }
+.details > summary { cursor: pointer; font-weight: 600; min-height: var(--tap); display: flex; align-items: center; }
+.inline { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
+.inline .field { flex: 1 1 120px; }

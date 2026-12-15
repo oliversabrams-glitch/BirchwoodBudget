@@ -10,7 +10,7 @@ import { planAroundWarning } from './actions';
 
 const form = (potId: string | null, cycleId: string | null) => {
   const f = new FormData();
-  if (potId !== null) f.set('potId', potId);
+  if (potId !== null) f.set('oneOffId', potId);
   if (cycleId !== null) f.set('cycleId', cycleId);
   return f;
 };
