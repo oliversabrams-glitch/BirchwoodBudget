@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useTransition } from 'react';
 import { Badge, Money, Table } from '@/components/ui';
+import { formatDate } from '@/lib/format';
 import type { TransactionRow } from '@/lib/data/transactions';
 import { recategorise } from './actions';
 import styles from './query.module.css';
@@ -73,25 +74,25 @@ export function TransactionTable({
         <tr>
           <th scope="col">Date</th>
           <th scope="col">Description</th>
+          <th scope="col" data-num>Amount</th>
           <th scope="col">Account</th>
           <th scope="col">Category</th>
           <th scope="col">Tags</th>
-          <th scope="col" data-num>Amount</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((r) => (
           <tr key={r.id}>
-            <td className={styles.nowrap}>{r.postedOn}</td>
+            <td className={styles.nowrap}>{formatDate(r.postedOn)}</td>
             <th scope="row">
               <span>{r.merchant ?? r.rawDescription}</span>
               {r.merchant ? <span className={`muted ${styles.raw}`}>{r.rawDescription}</span> : null}
               {r.status === 'staged' ? <Badge tone="amber">Not posted</Badge> : null}
             </th>
+            <td data-num className={styles.nowrap}><Money value={r.amountPence} /></td>
             <td className={styles.nowrap}>{r.accountName}{r.accountMaskLast4 ? ` ••${r.accountMaskLast4}` : ''}</td>
             <td><CategoryCell row={r} tree={tree} /></td>
             <td>{r.tagIds.map((id) => tagNames[id] ?? 'Unknown tag').join(', ')}</td>
-            <td data-num className={styles.nowrap}><Money value={r.amountPence} /></td>
           </tr>
         ))}
       </tbody>

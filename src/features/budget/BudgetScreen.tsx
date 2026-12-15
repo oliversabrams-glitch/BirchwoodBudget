@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Badge, Card, Money, ScreenHeader, StackedColumns, Table, type Column } from '@/components/ui';
 import { addCycles, cycleById } from '@/lib/cycles';
+import { formatDate } from '@/lib/format';
 import { getCycleStartDay } from '@/lib/data/cycle';
 import { getDb } from '@/lib/db';
 import { formatGBP, type Pence } from '@/lib/money';
@@ -72,7 +73,7 @@ function CycleSection({ data, safe }: { data: CycleView; safe: SafeToSpendDetail
           <div className={styles.pickerLabel}>
             <strong>{data.cycle.name}</strong>{' '}
             {data.isOpen ? <Badge tone="amber">In progress</Badge> : data.isFuture ? <Badge tone="blue">Not started</Badge> : null}
-            <p className="muted">{data.cycle.start} to {data.cycle.end}</p>
+            <p className="muted">{formatDate(data.cycle.start, { year: data.cycle.start.slice(0, 4) !== data.cycle.end.slice(0, 4) })} to {formatDate(data.cycle.end)}</p>
           </div>
           <Link href={`/budget?cycle=${next}`} className={styles.nav} aria-label="Next cycle">Next &rarr;</Link>
         </div>
