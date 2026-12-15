@@ -18,7 +18,9 @@ figures or names). Add `--apply` only when the dry run looks right.
    - `--user <uuid>`: your user id (Supabase dashboard, Authentication, Users, the "User UID" column).
 5. Put your exported files in a folder **outside** the project (for example `C:\Users\you\old-board`). Never put
    statements or exports inside the project folder.
-6. Create your categories in the new app first (Settings). The tools match by exact name and never invent a category.
+6. Create your categories in the new app first: open **Categories** (small link under the main menu) and click
+   **Create the default categories**, then rename or add any you need. The tools match by exact name and never
+   invent a category.
 
 If PowerShell says `pnpm` is not recognised, put `npx` in front of every command below (for example
 `npx pnpm migrate:loans ...`); nothing needs installing globally.

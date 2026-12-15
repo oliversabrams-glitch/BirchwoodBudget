@@ -2,7 +2,7 @@
 import { revalidatePath } from 'next/cache';
 import { getDb } from '@/lib/db';
 import type { Bucket } from '@/lib/types';
-import { addCategory, archiveCategory, moveCategory, updateCategory } from './categories-repo';
+import { addCategory, archiveCategory, ensureDefaults, moveCategory, updateCategory } from './categories-repo';
 import type { MatchType, RuleField } from './matcher';
 import { createRule, moveRule, setRuleActive, updateRule } from './rules-repo';
 import { createTag, deleteTag, updateTag } from './tags';
@@ -63,4 +63,10 @@ export async function updateTagAction(id: string, patch: { name?: string; colour
 
 export async function deleteTagAction(id: string): Promise<ActionResult> {
   return run((db) => deleteTag(db, id));
+}
+
+/** Form action for a new account: creates the default categories and seed rules (idempotent; no-op if any exist). */
+export async function createDefaultsFormAction(): Promise<void> {
+  await ensureDefaults(await getDb());
+  revalidatePath('/categories');
 }

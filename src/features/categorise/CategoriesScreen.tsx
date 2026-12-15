@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { Card, ScreenHeader } from '@/components/ui';
+import { Button, Card, ScreenHeader } from '@/components/ui';
 import { getDb } from '@/lib/db';
 import { listCategoryTree } from './categories-repo';
+import { createDefaultsFormAction } from './actions';
 import { CategoryTree } from './CategoryTree';
 import { RulesTable } from './RulesTable';
 import { TagsList } from './TagsList';
@@ -25,6 +26,18 @@ export default async function CategoriesScreen() {
         title="Categories"
         subtitle="Two levels: a category with a bucket, and optional sub-categories. Rules file new transactions; anything they do not match waits for your review."
       />
+      {tree.length === 0 ? (
+        <Card tone="warn">
+          <h2 className="h" style={{ fontSize: 17 }}>No categories yet</h2>
+          <p className="muted">
+            Start from the default list (the old board&apos;s categories, with editable buckets and the generic keyword rules).
+            You can rename, re-bucket or archive any of them afterwards.
+          </p>
+          <form action={createDefaultsFormAction}>
+            <Button type="submit">Create the default categories</Button>
+          </form>
+        </Card>
+      ) : null}
       <Card tone={review > 0 ? 'warn' : 'default'}>
         <div className={styles.reviewRow}>
           <div>
