@@ -1,0 +1,9 @@
+.bar {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--rule);
+  overflow: hidden;
+}
+.fill {
+  height: 8px;
+}

@@ -1,0 +1,22 @@
+.tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-control);
+  background: var(--tint-neutral);
+}
+.tab {
+  min-height: 40px;
+  min-width: var(--tap);
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--text-body);
+  font-weight: 600;
+  font-size: 14px;
+}
+.active {
+  background: var(--primary);
+  color: #fff;
+}

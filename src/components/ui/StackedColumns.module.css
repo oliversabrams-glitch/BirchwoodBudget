@@ -1,0 +1,44 @@
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.chart {
+  position: relative;
+  display: flex;
+  gap: 6px;
+}
+.col {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+.stack {
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+  outline: 2px solid transparent;
+  outline-offset: 1px;
+}
+.seg {
+  display: block;
+}
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 2px dashed var(--danger);
+  pointer-events: none;
+}

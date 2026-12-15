@@ -1,0 +1,67 @@
+.wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.panel {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brandName {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 22px;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.input {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--rule-strong);
+  font: inherit;
+  background: #fff;
+  color: var(--text-body);
+}
+.error {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--red-bg);
+  color: var(--red-fg);
+  font-weight: 600;
+  font-size: 13px;
+}
+.submit {
+  margin-top: 8px;
+  min-height: var(--tap);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+.submit:hover {
+  background: var(--primary-hover);
+}
+.submit:disabled {
+  opacity: 0.6;
+}

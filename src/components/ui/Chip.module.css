@@ -1,0 +1,20 @@
+.group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  min-height: var(--tap);
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--rule-strong);
+  font-weight: 600;
+  font-size: 13px;
+  background: #fff;
+  color: var(--text-body);
+}
+.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}

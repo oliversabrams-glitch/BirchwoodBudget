@@ -1,0 +1,30 @@
+.scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+}
+.table :is(th, td) {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+.table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.table tfoot :is(th, td) {
+  border-bottom: 0;
+  font-weight: 600;
+}
+.table tbody th {
+  font-weight: 500;
+}
+.table :is(td, th)[data-num] {
+  text-align: right;
+}

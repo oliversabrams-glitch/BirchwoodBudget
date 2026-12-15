@@ -1,0 +1,23 @@
+/** TypeScript mirror of tokens.css, for places CSS variables cannot reach (SVG attributes, inline chart maths). */
+export const tokens = {
+  sidebar: '#10261D',
+  ground: '#EFF2ED',
+  card: '#FFFFFF',
+  primary: '#1D6B4B',
+  primaryHover: '#124A33',
+  muted: '#55615A',
+  rule: '#E6EBE7',
+  text: '#10261D',
+  ringTrack: '#24493A',
+  ringFill: '#5FD39B',
+  heroText: '#F3F7F4',
+  heroMuted: '#B5CBBF',
+  amberBg: '#FCEBD5',
+  amberFg: '#8A4307',
+  greenBg: '#DDEBE3',
+  greenFg: '#124A33',
+  danger: '#A12626',
+  orange: '#C2552D',
+  bucket: { fixed: '#1D6B4B', non_monthly: '#7FB79B', flexible: '#2F5D8A' },
+  sub: ['#1F4E79', '#2F6FA8', '#6FA3D0', '#B5D0E8'],
+} as const;

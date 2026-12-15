@@ -1,0 +1,80 @@
+/*
+ * Design tokens: the ONE place colours, radii, shadows and type live.
+ * Values come from the approved mock-up (docs/design/mockup.dc.html).
+ * A TypeScript mirror for SVG drawing is in tokens.ts: keep them in step.
+ */
+:root {
+  /* Surfaces */
+  --sidebar: #10261d;
+  --sidebar-text: #c9d9d0;
+  --sidebar-text-active: #10261d;
+  --sidebar-active-bg: #e6f0ea;
+  --ground: #eff2ed;
+  --card: #ffffff;
+  --hero-text: #f3f7f4;
+  --hero-muted: #9fc4b1;
+  --hero-body: #c9d9d0;
+  --hero-rule: #2b5241;
+  --ring-track: #24493a;
+  --ring-fill: #5fd39b;
+
+  /* Text */
+  --text: #10261d;
+  --text-body: #17211c;
+  --muted: #55615a;
+  --neutral-fg: #3f4a44;
+
+  /* Brand */
+  --primary: #1d6b4b;
+  --primary-hover: #124a33;
+  --accent: #2e8b62;
+
+  /* Lines */
+  --rule: #e6ebe7;
+  --rule-strong: #c9d2cb;
+  --ghost-border: #cfd8d1;
+  --tint-ground: #f4f6f3;
+  --tint-neutral: #eef1ee;
+
+  /* Status */
+  --amber-bg: #fcebd5;
+  --amber-fg: #8a4307;
+  --green-bg: #ddebe3;
+  --green-fg: #124a33;
+  --green-soft-bg: #e4f1ea;
+  --red-bg: #fbe6e4;
+  --red-fg: #8c1f1f;
+  --danger: #a12626;
+  --orange: #c2552d;
+  --warn-card-bg: #fff6ef;
+  --blue-fg: #1d5b8a;
+
+  /* Buckets (chart + bars) */
+  --bucket-fixed: #1d6b4b;
+  --bucket-non-monthly: #7fb79b;
+  --bucket-flexible: #2f5d8a;
+  --bucket-muted: #a9c9b8;
+  --sub-1: #1f4e79;
+  --sub-2: #2f6fa8;
+  --sub-3: #6fa3d0;
+  --sub-4: #b5d0e8;
+
+  /* Heat shading (cycle x category grid) */
+  --heat-high: #fbdccb;
+  --heat-mid-high: #fdf0e6;
+  --heat-mid-low: #edf4fa;
+  --heat-low: #d9e9f5;
+
+  /* Shape */
+  --radius: 18px;
+  --radius-hero: 22px;
+  --radius-nav: 20px;
+  --radius-control: 12px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16, 38, 29, 0.06), 0 10px 28px rgba(16, 38, 29, 0.06);
+  --tap: 44px;
+
+  /* Type */
+  --font-body: var(--font-inter), Inter, system-ui, sans-serif;
+  --font-heading: var(--font-grotesk), 'Space Grotesk', Inter, sans-serif;
+}

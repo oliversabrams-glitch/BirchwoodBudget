@@ -1,0 +1,20 @@
+.card {
+  background: var(--card);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.warn {
+  border-color: var(--orange);
+  background: var(--warn-card-bg);
+}
+.ok {
+  border-color: var(--primary);
+}
+@media (max-width: 480px) {
+  .card {
+    padding: 16px;
+  }
+}
