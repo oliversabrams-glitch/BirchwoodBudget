@@ -466,7 +466,7 @@ export async function listStatements(db: Db): Promise<StatementListItem[]> {
             (select coalesce(-sum(t.amount_pence) filter (where t.amount_pence < 0), 0)::bigint from transactions t where t.statement_id = s.id) as money_out_pence,
             (select count(*)::int from review_queue q join transactions t on t.id = q.transaction_id where t.statement_id = s.id and q.resolved_at is null) as open_review_count
        from statements s join accounts a on a.id = s.account_id
-      order by s.created_at desc, s.id`,
+      order by s.created_at desc, s.period_end desc nulls last, a.name, s.id`,
   );
   return camelRows<StatementListItem>(rows);
 }

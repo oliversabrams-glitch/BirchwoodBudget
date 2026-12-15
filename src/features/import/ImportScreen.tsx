@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Badge, Button, Card, EmptyState, Money, ScreenHeader, Table, type BadgeTone } from '@/components/ui';
 import { isDemoMode } from '@/lib/config';
+import { formatDate } from '@/lib/format';
 import { accountLabel, listAccounts } from '@/lib/data/accounts';
 import { listCategoryTree } from '@/lib/data/categories';
 import { getDb } from '@/lib/db';
@@ -195,7 +196,7 @@ export default async function ImportScreen({ statementId, step }: { statementId?
               {statements.map((s) => (
                 <tr key={s.id}>
                   <th scope="row">{s.accountName} {s.accountMaskLast4 ? `••${s.accountMaskLast4}` : ''}</th>
-                  <td>{s.periodStart && s.periodEnd ? `${s.periodStart} to ${s.periodEnd}` : 'Unknown'}</td>
+                  <td>{s.periodStart && s.periodEnd ? `${formatDate(s.periodStart, { year: s.periodStart.slice(0, 4) !== s.periodEnd.slice(0, 4) })} to ${formatDate(s.periodEnd)}` : 'Unknown'}</td>
                   <td><Badge tone={STATUS[s.status].tone} title={s.failureReason ?? undefined}>{STATUS[s.status].label}</Badge></td>
                   <td data-num>{s.lineCount}</td>
                   <td><Link href={`/import?statement=${s.id}${s.status === 'reconciled' ? '&step=review' : ''}`}>Open</Link></td>
