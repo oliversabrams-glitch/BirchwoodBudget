@@ -1,26 +1,26 @@
 # Status
 
-_Last updated: 2026-12-15, after the Wave 0 merge and the Wave 1 launch._
+_Last updated: 2026-12-15, after 6 of 8 Wave 1 lanes were merged._
 
 | Lane | Scope | Branch | State | Review notes |
 |---|---|---|---|---|
-| 0 | Foundation | (deleted after merge) | **merged** `cd2e77d` | Gate green. Review changes: auto-discovered RLS test (lanes no longer edit a shared table list); RLS on the migrations tracking table. Follow-up contract fix: nullable one-off shortfall plus the `planCycleAroundWarning` stub. |
+| 0 | Foundation | deleted | **merged** `cd2e77d` | Auto-discovered RLS test; RLS on the migrations table; contract fixes |
+| G | Home | deleted | **merged** `217e8ca` | Clean. Follow-ups done on `rebuild`: `oneOffId` for planning; empty pots/loans = £0 |
+| M | Migration tooling | deleted | **merged** `322410c` | Clean. The transactions tab produces rule proposals only, never ledger rows |
+| B | Categorisation | deleted | **merged** `85448ee` | Clean. The only statement-token matches are 2 generic seed brands |
+| C | Spending + Query | deleted | **merged** `747b164` | Clean |
+| E | One-offs + Loans | deleted | **merged** `369f8cf` | Integration fix to Home fixtures in the merge; FK owner-check gap recorded |
+| F | Subscriptions + Insights | deleted | **merged** `7af4e72` | Rework 1: fixed-bucket exclusion replaced by an Ignore action |
+| D | Budget | `lane/d-budget` | in rework (round 1) | Single-cycle rollover to match the mock-up; coverage from Lane E's real contracts |
 | A | Import | `lane/a-import` | building | |
-| B | Categorisation | `lane/b-categorise` | building | |
-| C | Spending + Query | `lane/c-spending` | building | |
-| D | Budget | `lane/d-budget` | building | |
-| E | One-offs + Loans | `lane/e-pots-loans` | building | |
-| F | Subscriptions + Insights | `lane/f-subs-insights` | building | |
-| G | Home | `lane/g-home` | building | |
-| M | Migration tooling (Section 4) | `lane/m-migration` | building | |
-| H | Agent (Wave 2) | n/a | not started | Starts after Wave 1 is merged |
+| H | Agent (Wave 2) | n/a | not started | Starts after A and D merge |
 
-## Gate on `rebuild` (after the Wave 0 merge)
+## Gate on `rebuild` (after Lanes G, M, B, C, E, F and the coordinator follow-ups)
 ```
-pnpm typecheck  -> tsc --noEmit (clean)
-pnpm lint       -> eslint . --max-warnings 0 (clean)
-pnpm test       -> Test Files 14 passed (14) / Tests 175 passed (175)
-pnpm build      -> success; all routes dynamic
+pnpm typecheck  -> clean
+pnpm lint       -> eslint . --max-warnings 0, clean
+pnpm test       -> Test Files 38 passed (38) / Tests 410 passed (410)
+pnpm build      -> success
 ```
 
 ## Decisions

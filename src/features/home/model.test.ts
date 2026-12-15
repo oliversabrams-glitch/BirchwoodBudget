@@ -112,8 +112,10 @@ describe('misc mappers', () => {
     expect(topPointers([mk('a', 1), mk('b', 9), mk('c', 5), mk('d', 7)]).map((p) => p.id)).toEqual(['b', 'd', 'c']);
   });
   it('empty pots / loans are unknown, not £0', () => {
-    expect(intoPots({ intoPotsPerCyclePence: 0, pots: [] })).toBeNull();
-    expect(loansLeft({ totalBalancePence: 0, loans: [] })).toBeNull();
+    expect(intoPots({ intoPotsPerCyclePence: 0, pots: [] })).toBe(0);
+    expect(loansLeft({ totalBalancePence: 0, loans: [] })).toBe(0);
+    expect(intoPots(null)).toBeNull();
+    expect(loansLeft(null)).toBeNull();
     expect(intoPots({ intoPotsPerCyclePence: 55000, pots: [{}] })).toBe(55000);
     expect(loansLeft({ totalBalancePence: 735000, loans: [{}] })).toBe(735000);
   });

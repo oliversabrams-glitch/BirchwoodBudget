@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 import { Badge } from '@/components/ui';
-import { NAV_ITEMS, SETTINGS_ITEM } from './nav';
+import { NAV_ITEMS, SECONDARY_ITEMS } from './nav';
 import styles from './AppShell.module.css';
 
 function isActive(pathname: string, href: string): boolean {
@@ -65,10 +65,12 @@ export function AppShell({
             {n.label}
           </Link>
         ))}
-        <Link href={SETTINGS_ITEM.href} className={`${styles.item} ${styles.small} ${isActive(pathname, SETTINGS_ITEM.href) ? styles.active : ''}`} aria-current={isActive(pathname, SETTINGS_ITEM.href) ? 'page' : undefined}>
-          <NavIcon d={SETTINGS_ITEM.icon} />
-          {SETTINGS_ITEM.label}
-        </Link>
+        {SECONDARY_ITEMS.map((n) => (
+          <Link key={n.href} href={n.href} className={`${styles.item} ${styles.small} ${isActive(pathname, n.href) ? styles.active : ''}`} aria-current={isActive(pathname, n.href) ? 'page' : undefined}>
+            <NavIcon d={n.icon} />
+            {n.label}
+          </Link>
+        ))}
       </nav>
 
       <main className={styles.main}>{children}</main>

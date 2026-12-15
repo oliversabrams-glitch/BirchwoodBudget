@@ -154,14 +154,13 @@ export function topPointers(pointers: Pointer[], n = 3): Pointer[] {
   return [...pointers].sort((a, b) => b.annualSavingPence - a.annualSavingPence).slice(0, n);
 }
 
-/** Pots figure is unknown (not £0) when there are no pots at all. */
+/** Unknown only when the summary itself is unavailable; no pots set up means £0 goes into pots. */
 export function intoPots(summary: { intoPotsPerCyclePence: Pence; pots: unknown[] } | null): Pence | null {
-  if (!summary || summary.pots.length === 0) return null;
-  return summary.intoPotsPerCyclePence;
+  return summary ? summary.intoPotsPerCyclePence : null;
 }
+/** Unknown only when the summary itself is unavailable; no loans recorded means £0 left to repay. */
 export function loansLeft(summary: { totalBalancePence: Pence; loans: unknown[] } | null): Pence | null {
-  if (!summary || summary.loans.length === 0) return null;
-  return summary.totalBalancePence;
+  return summary ? summary.totalBalancePence : null;
 }
 export function safeToSpend(s: SafeToSpend | null): Pence | null {
   return s ? s.safeToSpendPence : null;

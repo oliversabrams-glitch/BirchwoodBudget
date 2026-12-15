@@ -97,3 +97,32 @@ Taken by the coordinator without check-in, per the build prompt. Newest at the b
 - Pushing while public: Oli chose "Push now while public" (2026-12-15). `rebuild` and lane branches are pushed as
   work lands. They carry no statement data and no personal keywords. The repo is still public. Making it private
   remains Oli's action.
+
+## Wave 1 review decisions
+- **Flexible rollover is single-cycle** (supersedes the first Lane D brief, which chained it). It matches the approved
+  mock-up ("The £240 flexible underspend rolls into December" = Nov flexible budget £2,100 − actual £1,860).
+  Rollover into N = max(0, flexible base budget(N−1) − flexible actual(N−1)). The base budget excludes rollover
+  received. Underspend older than one cycle is not carried. Chaining would inflate safe-to-spend indefinitely.
+- **Subscriptions detection runs across all spending buckets.** Lane F first excluded the fixed bucket, but the default
+  "Subscriptions" category is fixed, so nothing real would have been detected. Noise (mortgage, council tax) is handled
+  by a user "Ignore" action, never by a guess. Ignore and un-ignore events are written to `import_audit`, because the
+  `subscription_events.kind` check list is closed and migrations are additive-only.
+- **"Unused-looking" subscriptions are not flagged.** There is no usage data, so flagging them would be a guess.
+- **One-offs:** cycles left counts from the current cycle up to (not including) the due cycle, which matches every pot
+  in the mock-up. A pot is covered if saved + last contribution × remaining cycles reaches the target. A one-off with no
+  pot is never covered. "Plan the cycle around it" takes `oneOffId` (pot id or item id), so pot-less one-offs can be
+  planned too.
+- **Loans with an unknown rate** show payoff "Unknown: rate not set" (rule 2), even where the mock-up's sample shows a
+  count.
+- **Home:** an empty pots or loans list now reads £0. It is a fact once Lane E is real. Unknown is used only when the
+  figure can't be computed.
+- **Home's 12-cycle trend** (`getBucketTotalsByCycle`) excludes uncategorised spend, because no bucket is guessed.
+  The Spending screen shows uncategorised spend as its own row.
+- **Rules added by hand** in `/categories` are stored with source `learned`. The schema allows seed, learned and agent.
+- **Navigation:** Categories is a small secondary nav item next to Settings. The 9 primary items stay as in the mock-up.
+- **`pnpm demo`** uses `cross-env`, so it works in Windows PowerShell.
+- **Known gap, not fixed:** foreign keys do not check that the referenced row has the same owner. A user who knew another
+  user's pot or loan UUID could attach a row to it under their own owner_id. Nothing leaks under RLS, and v1 is single
+  household. A candidate for a later additive trigger migration.
+- **Agent refusal fallbacks:** not enabled. The model comes only from `ANTHROPIC_MODEL`, so a server-side fallback model
+  list would hard-code a model. A `refusal` stop reason is handled explicitly in the UI instead.
